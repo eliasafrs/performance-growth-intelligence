@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- Rodada 0 da homologação do piloto Entre Irmãos (`clients/entre-irmaos/history/2026-12-12-homologacao/`).
+- Rodada 1 da homologação, com as respostas do dono registradas como `DECLARADO` no perfil (`clients/entre-irmaos/history/2026-12-12-homologacao-rodada1/`).
+
+### Corrigido
+- Pedido de avaliação feito a todos os clientes atendidos, sem filtrar por satisfação (`niches/hamburgueria/followup.md`, Skill `intelligent-followup`).
+
 ## [0.2.0] — 2026-12-12
 
 ### Adicionado

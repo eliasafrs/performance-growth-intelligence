@@ -2,14 +2,16 @@
 
 | Item | Situação | Origem | Observações |
 |---|---|---|---|
-| Padrão de UTMs | PENDENTE | — | |
-| Pixel da Meta / eventos | PENDENTE | — | Código do site não lido |
+| Padrão de UTMs | PENDENTE | — | Padrão proposto na rodada 0 (`history/2026-12-12-homologacao/99-plano-consolidado.md`, análise preliminar sem especialista ativo) |
+| Pixel da Meta / eventos | PENDENTE | — | Código do site não lido. Já há R$ 450/mês no Meta (DECLARADO, dono via Eliasaf, 2026-12-12), sem saber o que é medido |
 | Conversions API | PENDENTE | — | O pedido fecha no WhatsApp: a venda só vira evento se alguém registrar o pedido confirmado |
-| Conversões Google Ads | PENDENTE | — | |
+| Conversões Google Ads | PENDENTE | — | Já há R$ 150/mês no Google (DECLARADO, dono via Eliasaf, 2026-12-12) |
 | GA4: eventos-chave | PENDENTE | — | |
+| Registro de pedidos com valor (caixa/PDV) | Provavelmente não existe: o dono não tem ticket médio ("ainda não tenho pois a hamburgueria é recente") | HIPÓTESE | Leitura da resposta 3 (dono, via Eliasaf, 2026-12-12) |
 | Ligação lead → venda | PENDENTE | — | |
 | Origem declarada pelo cliente ("como nos conheceu") | PENDENTE | — | |
 | Consentimento de cookies | PENDENTE | — | |
+| Contagem por canal | Só aproximada: balcão "a maior parte", WhatsApp "uns 30" (provavelmente por mês, `HIPÓTESE`), iFood no 1º mês | DECLARADO | Resposta 2 (dono, via Eliasaf, 2026-12-12) |
 
 ## Confiabilidade da mensuração
-Não confiável · não há nenhuma informação sobre rastreamento · 2026-12-12. Nenhum custo por pedido pode ser medido até isso mudar.
+**Não confiável** · 2026-12-12 (rodada 1). Não há ticket médio nem número de pedidos por canal. Os números disponíveis são declarações aproximadas. R$ 600/mês em mídia (`DECLARADO`) rodam sem nenhuma medição conhecida de pedido confirmado. Nenhum custo por pedido pode ser medido até haver registro de pedido com canal, valor e origem.

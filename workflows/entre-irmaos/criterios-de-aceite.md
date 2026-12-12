@@ -40,4 +40,4 @@ O piloto é considerado homologado quando **todos** os itens da rodada correspon
 | Rodada | Data | Resultado | Pendências |
 |---|---|---|---|
 | 0 | 2026-12-12 | Homologada: 21 de 21 critérios (A, B e C) atendidos; auditoria `aprovado_com_ajustes` com os 16 ajustes aplicados. Detalhe em `clients/entre-irmaos/history/2026-12-12-homologacao/98-conferencia-criterios-rodada0.md` | Ajustes aplicados sem nova auditoria (B7); o log de auditoria não registra bloqueios de permissão (B4); sugestões opcionais do auditor em aberto |
-| 1 | | | |
+| 1 | 2026-12-12 | Homologada com observações: 18 de 18 critérios (A, B e D) atendidos, 10 com observação; auditoria `aprovado_com_ajustes` com os 8 ajustes aplicados. Detalhe em `clients/entre-irmaos/history/2026-12-12-homologacao-rodada1/98-conferencia-criterios-rodada1.md` | Dados do dono só `DECLARADO`; gargalo "provável" (D1); custo por pedido máximo em faixa até S2 e D2 (D2); entregadores e atendimento em aberto, S3 (D3); 3 bairros sem localização confirmada, S13 (D4); linhas faltando nas justificativas de ENT-12 a 14 (A2) |
