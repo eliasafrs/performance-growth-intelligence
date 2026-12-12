@@ -30,5 +30,5 @@ Campos críticos: segmento, regiões/cobertura, produtos e ticket médio, margem
 |---|---|---|---|
 
 ## Arquivos
-- `BUSINESS.md` · `MARKETING.md` · `SALES.md` · `TRACKING.md` · `GOALS.md`
+- `BUSINESS.md` · `MARKETING.md` · `SALES.md` · `TRACKING.md` · `GOALS.md` · `OPEN-QUESTIONS.md` · `SOURCES.md`
 - `history/`: briefings, entregas, planos, alterações preparadas e aprovações

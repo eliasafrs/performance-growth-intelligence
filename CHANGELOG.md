@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] — 2026-12-12
+
+### Adicionado
+- Agentes do piloto A: `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `followup-specialist` (somente leitura; entregas voltam ao orquestrador).
+- Skills `marketing-strategy`, `meta-ads`, `google-ads`, `intelligent-followup`, com referências oficiais datadas.
+- Nicho `niches/hamburgueria/` (modelo de negócio, público, oferta, aquisição, funil, follow-up, indicadores; sem benchmarks sem fonte).
+- Cliente `clients/entre-irmaos/` em onboarding, a partir de fontes públicas, com 12 perguntas da primeira rodada.
+- Questionário `templates/client-onboarding.md`; `OPEN-QUESTIONS.md` e `SOURCES.md` no template de cliente.
+- Fluxo de homologação `workflows/entre-irmaos/` (etapas, portões, 5 pedidos prontos, critérios de aceite, como executar).
+- Testes do piloto (`tests/test_pilot.py`).
+
+### Alterado
+- `growth-orchestrator`: tabela de roteamento com os agentes do piloto e uso de fluxos prontos.
+
 ## [0.1.0] — 2026-12-12
 
 ### Adicionado
