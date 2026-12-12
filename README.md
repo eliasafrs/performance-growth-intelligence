@@ -10,7 +10,7 @@ Ecossistema de especialistas de IA para marketing de performance, aquisição de
 
 Disponível nesta fase:
 
-- `master-orchestrator`: ponto de entrada; diagnostica, aciona especialistas e consolida planos.
+- `growth-orchestrator`: ponto de entrada; diagnostica, aciona especialistas e consolida planos.
 - `quality-auditor`: confere cada entrega contra as regras antes de ela chegar a você.
 - Skills `client-onboarding` e `growth-diagnosis`.
 - Governança por rules, permissões e hooks.
@@ -31,7 +31,7 @@ cd performance-growth-intelligence
 claude
 ```
 
-A sessão já começa como `master-orchestrator`. Exemplos de pedido:
+A sessão já começa como `growth-orchestrator`. Exemplos de pedido:
 
 - "Vamos fazer o onboarding de um cliente novo, uma hamburgueria."
 - "O Entre Irmãos recebe muitas mensagens no WhatsApp mas vende pouco. Por quê?"

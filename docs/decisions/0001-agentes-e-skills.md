@@ -16,4 +16,4 @@ Uma versão anterior (v0.1.0, rascunho) usava só Skills, em pastas por categori
 ## Consequências
 - Um processo pode servir a vários papéis sem duplicação.
 - Ferramentas ficam restritas por papel (ex.: auditor só lê).
-- A categoria de uma Skill vai em `metadata.layer`, não na pasta.
+- A categoria de uma Skill vai em `metadata.layer`, não na pasta (confirmado no ADR 0004).

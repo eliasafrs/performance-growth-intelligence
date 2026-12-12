@@ -6,13 +6,21 @@ Cada fase termina com apresentação dos resultados, testes e aprovação antes 
 
 - [x] Estrutura do projeto e `CLAUDE.md`
 - [x] Governança: rules, permissões restritivas, hooks (`pre-execution-check`, `approval-validator`, `audit-logger`)
-- [x] Agentes `master-orchestrator` e `quality-auditor`
+- [x] Agentes `growth-orchestrator` e `quality-auditor`
 - [x] Skills `client-onboarding` e `growth-diagnosis`
 - [x] Templates: Skill, agente, nicho, cliente, campanha, briefing, relatório, follow-up, plano estratégico, auditoria
 - [x] Protocolo de entrega, documentação de arquitetura e ADRs
 - [x] Testes da fundação
 - [ ] Teste de carregamento no Claude Code da máquina do responsável
+- [x] Definições da v1 registradas (ADR 0004)
 - [ ] Aprovação da fase
+
+## Piloto A — Entre Irmãos Burguer (próximo, ADR 0004)
+
+- Onboarding do cliente em `clients/entre-irmaos/` e nicho `niches/hamburgueria/`.
+- Agentes do piloto: `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `followup-specialist`, com suas Skills.
+- Fluxo de homologação em `workflows/entre-irmaos/`: diagnóstico, aquisição, estratégia local e follow-up, consolidados em um plano único.
+- Somente análise e recomendação.
 
 ## Fase 2 — Especialistas centrais
 

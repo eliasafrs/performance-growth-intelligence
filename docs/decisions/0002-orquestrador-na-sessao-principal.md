@@ -6,7 +6,7 @@
 O orquestrador precisa acionar especialistas. Ele pode ser um subagente chamado pela sessão ou a própria sessão.
 
 ## Decisão
-`.claude/settings.json` define `"agent": "master-orchestrator"`. Toda sessão aberta no repositório já começa como orquestrador, com as restrições de ferramentas e as Skills dele, e aciona os especialistas como subagentes pela ferramenta Agent.
+`.claude/settings.json` define `"agent": "growth-orchestrator"`. Toda sessão aberta no repositório já começa como orquestrador, com as restrições de ferramentas e as Skills dele, e aciona os especialistas como subagentes pela ferramenta Agent.
 
 ## Consequências
 - O usuário conversa direto com o orquestrador, sem um passo extra.

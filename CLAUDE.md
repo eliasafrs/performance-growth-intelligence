@@ -13,7 +13,7 @@ O PGI é um ecossistema de especialistas em marketing de performance, aquisiçã
 
 | Peça | Onde | Papel |
 |---|---|---|
-| Orquestrador | `.claude/agents/master-orchestrator.md` | Roda como a sessão principal (`"agent"` em `.claude/settings.json`). Entende o pedido, localiza o gargalo, aciona especialistas, consolida. |
+| Orquestrador | `.claude/agents/growth-orchestrator.md` | Roda como a sessão principal (`"agent"` em `.claude/settings.json`). Entende o pedido, localiza o gargalo, aciona especialistas, consolida. |
 | Agentes | `.claude/agents/*.md` | **Quem** atua: especialistas com identidade, limites e ferramentas próprias. Rodam como subagentes. |
 | Skills | `.claude/skills/{nome}/SKILL.md` | **Como** se faz: processos reproduzíveis. Agentes pré-carregam as Skills que usam (campo `skills`). |
 | Rules | `.claude/rules/*.md` | Regras de governança carregadas em toda sessão. São orientação. |
@@ -39,7 +39,7 @@ Resumo do que nunca acontece nesta fase: publicar ou alterar campanhas, mudar or
 
 ## Como criar um agente ou uma Skill
 
-1. Copie `templates/agent.md` para `.claude/agents/{nome}.md`, ou `templates/skill/SKILL.md` para `.claude/skills/{nome}/SKILL.md`.
+1. Copie `templates/agent.md` para `.claude/agents/{nome}.md`, ou `templates/skill-template.md` para `.claude/skills/{nome}/SKILL.md`.
 2. Preencha todas as seções (8 no agente, 14 na Skill). Quando uma não se aplicar, escreva "Não se aplica" e o motivo.
 3. `name` em minúsculas com hífens, igual ao nome do arquivo ou da pasta. `description` diz o que faz **e quando acionar**.
 4. Conhecimento longo vai em arquivos ao lado da `SKILL.md` ou em `knowledge/`, citado a partir dela.

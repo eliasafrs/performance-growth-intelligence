@@ -2,7 +2,7 @@
 
 > **Versão:** 0.1.0
 
-Este documento define como o `master-orchestrator` pede trabalho a um especialista e como o especialista devolve o resultado. Todo especialista usa este formato, para que o orquestrador consiga comparar, validar e consolidar entregas de áreas diferentes.
+Este documento define como o `growth-orchestrator` pede trabalho a um especialista e como o especialista devolve o resultado. Todo especialista usa este formato, para que o orquestrador consiga comparar, validar e consolidar entregas de áreas diferentes.
 
 Há dois blocos:
 
@@ -71,13 +71,15 @@ gargalo suspeito, restrições operacionais e financeiras.}
 
 ## 3. Bloco ENTREGA (especialista → orquestrador)
 
+Toda entrega tem os nove campos do protocolo de comunicação definido em `docs/decisions/0004-definicoes-da-v1.md`: **contexto, diagnóstico, dados utilizados, recomendações, justificativas, hipóteses, riscos, indicadores e próxima ação**. O modelo para preencher está em `templates/specialist-delivery.md`.
+
 ```markdown
 ---
 tipo: ENTREGA
 id: ENT-{mesmo sufixo do pedido}
 responde_a: PED-...
 cliente: {slug}
-especialista: {nome-da-skill}
+especialista: {nome-do-agente}
 status: completa | parcial | bloqueada
 confianca: alta | media | baixa
 nivel_de_acao: analisar | recomendar | preparar_alteracao
@@ -85,35 +87,48 @@ requer_aprovacao: sim | nao
 ---
 
 ## Resumo executivo
-{Três a cinco linhas: o que foi encontrado, o que recomendar, qual o impacto esperado
-em vendas, receita ou margem.}
+{Três a cinco linhas: o que foi encontrado, o que recomendar, impacto esperado em vendas, receita ou margem.}
 
-## Recomendação estratégica
-1. **Diagnóstico**: {...}
-2. **Problema identificado**: {...}
-3. **Oportunidade**: {...}
-4. **Estratégia recomendada**: {...}
-5. **Plano de execução**: {passos numerados, com responsável e ordem}
-6. **Recursos necessários**: {verba, pessoas, ferramentas, tempo}
-7. **Indicadores de sucesso**: {indicador de negócio + indicadores de apoio, com meta e prazo}
-8. **Riscos**: {risco → mitigação}
-9. **Próximos passos**: {o que acontece a seguir e quem decide}
+## 1. Contexto
+{A pergunta recebida, o objetivo de negócio, as restrições operacionais e financeiras consideradas.}
 
-## Dados usados
-| Dado | Valor | Origem | Fonte |
+## 2. Diagnóstico
+{O que os dados mostram na área do especialista, o problema identificado e a oportunidade.
+Nível de evidência: confirmado | provável | hipótese.}
+
+## 3. Dados utilizados
+| Dado | Valor | Origem | Fonte | Período |
+|---|---|---|---|---|
+
+## 4. Recomendações
+| # | Recomendação | Plano de execução | Recursos | Nível de ação | Requer aprovação? |
+|---|---|---|---|---|---|
+
+## 5. Justificativas
+| # | Por que esta recomendação | Dados que a sustentam | Alternativa descartada e motivo |
 |---|---|---|---|
 
-## Hipóteses
-| Hipótese | Como testar | Métrica | Duração estimada |
+## 6. Hipóteses
+| Hipótese | Como testar | Métrica | Duração | Critério de sucesso |
+|---|---|---|---|---|
+
+## 7. Riscos
+| Risco | Probabilidade | Impacto | Mitigação |
 |---|---|---|---|
+
+## 8. Indicadores
+| Indicador | Tipo (negócio / apoio) | Linha de base e origem | Meta | Prazo |
+|---|---|---|---|---|
+
+## 9. Próxima ação
+- **O quê:** · **Quem:** {agente, orquestrador ou responsável} · **Depende de:** · **Quando:**
 
 ## Lacunas
 | Dado que falta | Impacto na recomendação | Quem pode fornecer |
 |---|---|---|
 
 ## Dependências e conflitos
-- {Pontos em que esta entrega depende de outro especialista ou pode conflitar com ele,
-  ex.: "a escala proposta exige confirmação de capacidade de instalação (niche-isp)".}
+- {Onde esta entrega depende de outro especialista ou pode conflitar com ele.}
 
 ## Aprovações necessárias
 - [ ] {Ação que precisa de aprovação explícita antes de qualquer execução}
@@ -122,15 +137,25 @@ em vendas, receita ou margem.}
 {Entregáveis prontos para uso: estruturas de campanha, mensagens, briefings, checklists.}
 ```
 
+### Correspondência com o padrão de recomendação em nove partes
+
+| Padrão estratégico (`marketing-standards.md`) | Campo da entrega |
+|---|---|
+| Diagnóstico, Problema, Oportunidade | 2. Diagnóstico |
+| Estratégia recomendada, Plano de execução, Recursos | 4. Recomendações |
+| Indicadores de sucesso | 8. Indicadores |
+| Riscos | 7. Riscos |
+| Próximos passos | 9. Próxima ação |
+
 ### Quando usar cada status
 
 - **completa**: respondeu à pergunta com os dados disponíveis.
 - **parcial**: respondeu parte; as lacunas dizem o que falta para o resto.
-- **bloqueada**: faltou o mínimo para começar. A entrega lista só as lacunas e o motivo. Nunca preencher com suposições para evitar um bloqueio.
+- **bloqueada**: faltou o mínimo para começar. A entrega lista só contexto, lacunas e o motivo. Nunca preencher com suposições para evitar um bloqueio.
 
 ## 4. Consolidação (orquestrador → usuário)
 
-Depois de receber as entregas, o orquestrador produz um **PLANO CONSOLIDADO**, descrito na agente `master-orchestrator` (seção 8), no modelo `templates/strategic-plan.md`. O plano cita as entregas pelos ids, para que cada recomendação seja rastreável até o especialista que a fez.
+Depois de receber as entregas, o orquestrador produz um **PLANO CONSOLIDADO**, descrito na agente `growth-orchestrator` (seção 8), no modelo `templates/strategic-plan.md`. O plano cita as entregas pelos ids, para que cada recomendação seja rastreável até o especialista que a fez.
 
 ## 5. Onde os blocos ficam
 

@@ -8,7 +8,7 @@
 Usuário
   │
   ▼
-master-orchestrator  (sessão principal: "agent" em .claude/settings.json)
+growth-orchestrator  (sessão principal: "agent" em .claude/settings.json)
   │  skills pré-carregadas: client-onboarding, growth-diagnosis
   │
   ├── PEDIDO ──► especialista (subagente, .claude/agents/*.md)
@@ -46,7 +46,7 @@ O agente define **quem** (perspectiva, limites, ferramentas). A Skill define **c
 
 ## Fluxo de uma sessão
 
-1. A sessão abre como `master-orchestrator`.
+1. A sessão abre como `growth-orchestrator`.
 2. Cliente identificado → `clients/{cliente}/`. O hook vincula a sessão a esse cliente.
 3. Sem perfil → `client-onboarding`. Com perfil → `growth-diagnosis`.
 4. Especialistas acionados com PEDIDO; respondem com ENTREGA.

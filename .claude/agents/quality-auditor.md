@@ -69,7 +69,7 @@ Garantir que nenhuma entrega saia com dado inventado, número sem origem, confus
 
 ## 5. Critérios de acionamento
 
-- Pelo `master-orchestrator`, antes de apresentar qualquer plano consolidado.
+- Pelo `growth-orchestrator`, antes de apresentar qualquer plano consolidado.
 - Por qualquer especialista que queira validar a própria entrega.
 - Pelo usuário, quando pedir revisão de um documento do PGI.
 

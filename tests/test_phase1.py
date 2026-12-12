@@ -62,7 +62,7 @@ class EstruturaTest(unittest.TestCase):
     REQUIRED = [
         "CLAUDE.md", "README.md", "ROADMAP.md", "CHANGELOG.md", "VERSION", ".gitignore",
         ".claude/settings.json",
-        ".claude/agents/master-orchestrator.md", ".claude/agents/quality-auditor.md",
+        ".claude/agents/growth-orchestrator.md", ".claude/agents/quality-auditor.md",
         ".claude/skills/client-onboarding/SKILL.md", ".claude/skills/growth-diagnosis/SKILL.md",
         ".claude/rules/security.md", ".claude/rules/approval-policy.md",
         ".claude/rules/data-integrity.md", ".claude/rules/client-isolation.md",
@@ -70,7 +70,7 @@ class EstruturaTest(unittest.TestCase):
         ".claude/hooks/pre-execution-check", ".claude/hooks/approval-validator",
         ".claude/hooks/audit-logger", ".claude/hooks/_pgi_common.py",
         ".claude/hooks/execution-policy.json",
-        "templates/skill/SKILL.md", "templates/agent.md", "templates/campaign-brief.md",
+        "templates/skill-template.md", "templates/agent.md", "templates/specialist-delivery.md", "templates/campaign-brief.md",
         "templates/creative-brief.md", "templates/session-briefing.md",
         "templates/weekly-report.md", "templates/monthly-report.md",
         "templates/lead-followup.md", "templates/strategic-plan.md", "templates/audit-report.md",
@@ -82,7 +82,7 @@ class EstruturaTest(unittest.TestCase):
         "clients/_template/TRACKING.md", "clients/_template/GOALS.md",
         "clients/_template/history/approvals/_modelo-aprovacao.md",
         "docs/architecture/overview.md", "docs/architecture/protocolo-de-entrega.md",
-        "docs/decisions/0001-agentes-e-skills.md",
+        "docs/decisions/0001-agentes-e-skills.md", "docs/decisions/0004-definicoes-da-v1.md",
     ]
 
     def test_arquivos_obrigatorios(self):
@@ -169,8 +169,23 @@ class AgentesSkillsTest(unittest.TestCase):
         tools = {t.strip() for t in fm["tools"].split(",")}
         self.assertTrue(tools <= {"Read", "Grep", "Glob"}, tools)
 
+    def test_skills_tem_categoria(self):
+        layers = {"orchestration", "acquisition", "commercial", "intelligence", "niche"}
+        for path in sorted((ROOT / ".claude/skills").glob("*/SKILL.md")):
+            with self.subTest(skill=path.parent.name):
+                m = re.search(r"^  layer:\s*(\S+)", path.read_text(encoding="utf-8"), re.M)
+                self.assertTrue(m and m.group(1) in layers, "metadata.layer ausente ou inválido")
+
+    def test_protocolo_de_entrega_tem_os_nove_campos(self):
+        campos = ["Contexto", "Diagnóstico", "Dados utilizados", "Recomendações", "Justificativas",
+                  "Hipóteses", "Riscos", "Indicadores", "Próxima ação"]
+        for path in (ROOT / "templates/specialist-delivery.md", ROOT / "docs/architecture/protocolo-de-entrega.md"):
+            text = path.read_text(encoding="utf-8")
+            for i, campo in enumerate(campos, 1):
+                self.assertIn(f"## {i}. {campo}", text, f"{campo} em {path.name}")
+
     def test_templates_tem_secoes(self):
-        self.assertEqual(headings(ROOT / "templates/skill/SKILL.md"), SKILL_SECTIONS)
+        self.assertEqual(headings(ROOT / "templates/skill-template.md"), SKILL_SECTIONS)
         self.assertEqual(headings(ROOT / "templates/agent.md"), AGENT_SECTIONS)
 
 
