@@ -1,0 +1,5 @@
+{
+  "fase": 1,
+  "execution_enabled": false,
+  "observacao": "Fase 1: o PGI só analisa, recomenda e prepara alterações. Ligar a execução exige decisão do responsável, registrada em ADR, e só vale para ações com aprovação em clients/{cliente}/history/approvals/."
+}

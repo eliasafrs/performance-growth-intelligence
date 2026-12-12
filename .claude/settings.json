@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "agent": "master-orchestrator",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*credential*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./**/secrets/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/hooks/**)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(nc *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rsync *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(rm -rf *)",
+      "WebFetch(domain:graph.facebook.com)",
+      "WebFetch(domain:graph.instagram.com)",
+      "WebFetch(domain:googleads.googleapis.com)",
+      "WebFetch(domain:analyticsdata.googleapis.com)",
+      "WebFetch(domain:analyticsadmin.googleapis.com)",
+      "WebFetch(domain:api.hubapi.com)",
+      "WebFetch(domain:api.pipedrive.com)",
+      "WebFetch(domain:api.rd.services)",
+      "WebFetch(domain:api.kommo.com)"
+    ],
+    "ask": [
+      "Edit(./CLAUDE.md)",
+      "Edit(./.claude/**)",
+      "Edit(./templates/**)",
+      "Edit(./docs/**)",
+      "Edit(./niches/**)",
+      "Edit(./tests/**)",
+      "Bash(git push *)",
+      "Bash(git commit *)"
+    ],
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Edit(./clients/**)",
+      "Edit(./reports/**)",
+      "Edit(./data/processed/**)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(./tests/run-phase1.sh)",
+      "WebSearch"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|Read|WebFetch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-execution-check\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/approval-validator\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/audit-logger\""
+          }
+        ]
+      }
+    ]
+  }
+}

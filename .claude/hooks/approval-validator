@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""PreToolUse — aprovação de ações externas.
+
+Uma "ação de execução" (nível 5 da política de aprovação) é qualquer chamada que altere
+algo fora do repositório: scripts em integrations/, comandos com --execute/--apply/--send,
+ou ferramentas MCP com verbos de escrita (create, update, delete, send, publish, pause...).
+
+Regra:
+- Se a execução estiver desligada em execution-policy.json (padrão da Fase 1), toda ação
+  de execução é bloqueada.
+- Se estiver ligada, a ação só passa com um registro de aprovação válido em
+  clients/{cliente}/history/approvals/*.md, com:
+      status: aprovado
+      acao: <texto que aparece no comando ou no nome da ferramenta>
+      valido_ate: AAAA-MM-DD
+      aprovado_por: <nome>
+
+Ver .claude/rules/approval-policy.md.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _pgi_common as c  # noqa: E402
+
+EXECUTION_FLAGS = re.compile(r"(?:^|\s)--(?:execute|apply|send|publish|commit-changes)\b")
+INTEGRATION_SCRIPT = re.compile(r"(?:^|[\s/])integrations/[^\s]+")
+MCP_WRITE_VERBS = re.compile(
+    r"(?:create|update|delete|remove|send|publish|pause|enable|disable|set|upload|post|mutate|edit|launch)",
+    re.I,
+)
+
+
+def load_policy() -> dict:
+    path = Path(__file__).resolve().parent / "execution-policy.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"execution_enabled": False}
+
+
+def describe_execution(tool_name: str, tool_input: dict) -> str | None:
+    """Devolve uma descrição da ação se for de execução; senão None."""
+    if tool_name == "Bash":
+        cmd = str(tool_input.get("command", ""))
+        if EXECUTION_FLAGS.search(cmd) or INTEGRATION_SCRIPT.search(cmd):
+            return cmd
+        return None
+    if tool_name.startswith("mcp__"):
+        short = tool_name.split("__")[-1]
+        if MCP_WRITE_VERBS.search(short):
+            return tool_name
+    return None
+
+
+def parse_frontmatter(text: str) -> dict:
+    m = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
+    data = {}
+    if not m:
+        return data
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            data[k.strip()] = v.strip().strip("'\"")
+    return data
+
+
+def find_approval(action: str) -> Path | None:
+    today = dt.date.today()
+    for f in sorted(c.project_dir().glob("clients/*/history/approvals/*.md")):
+        if f.parent.parent.parent.name in c.NON_CLIENT_DIRS:
+            continue
+        meta = parse_frontmatter(f.read_text(encoding="utf-8"))
+        if meta.get("status", "").lower() != "aprovado":
+            continue
+        if not meta.get("acao") or meta["acao"] not in action:
+            continue
+        if not meta.get("aprovado_por"):
+            continue
+        try:
+            if dt.date.fromisoformat(meta.get("valido_ate", "")) < today:
+                continue
+        except ValueError:
+            continue
+        return f
+    return None
+
+
+def main() -> None:
+    event = c.read_event()
+    tool_name = str(event.get("tool_name", ""))
+    tool_input = event.get("tool_input") or {}
+    if not isinstance(tool_input, dict):
+        tool_input = {}
+
+    action = describe_execution(tool_name, tool_input)
+    if action is None:
+        c.allow_silently()
+
+    if not load_policy().get("execution_enabled", False):
+        c.deny(
+            "Ação de execução bloqueada: na fase atual o PGI só analisa, recomenda e prepara "
+            "alterações. Registre a alteração preparada e peça aprovação ao responsável."
+        )
+
+    approval = find_approval(action)
+    if approval is None:
+        c.deny(
+            "Ação de execução sem aprovação válida. Crie um registro em "
+            "clients/{cliente}/history/approvals/ com status: aprovado, acao, valido_ate e "
+            "aprovado_por (ver templates em clients/_template/history/)."
+        )
+    c.allow_silently()
+
+
+if __name__ == "__main__":
+    main()

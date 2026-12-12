@@ -1,0 +1,46 @@
+# Roadmap
+
+Cada fase termina com apresentação dos resultados, testes e aprovação antes da próxima. Integrações externas e ações reais só com aprovação explícita.
+
+## Fase 1 — Fundação (atual)
+
+- [x] Estrutura do projeto e `CLAUDE.md`
+- [x] Governança: rules, permissões restritivas, hooks (`pre-execution-check`, `approval-validator`, `audit-logger`)
+- [x] Agentes `master-orchestrator` e `quality-auditor`
+- [x] Skills `client-onboarding` e `growth-diagnosis`
+- [x] Templates: Skill, agente, nicho, cliente, campanha, briefing, relatório, follow-up, plano estratégico, auditoria
+- [x] Protocolo de entrega, documentação de arquitetura e ADRs
+- [x] Testes da fundação
+- [ ] Teste de carregamento no Claude Code da máquina do responsável
+- [ ] Aprovação da fase
+
+## Fase 2 — Especialistas centrais
+
+Agentes: `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `tracking-specialist`, `creative-specialist`, `copywriting-specialist`, `cro-specialist`, `analytics-specialist`.
+Skills: `campaign-planning`, `meta-ads`, `google-ads`, `tracking-implementation`, `creative-strategy`, `performance-copywriting`, `landing-page-optimization`, `performance-analysis`, `campaign-audit`.
+Conhecimento: `knowledge/platforms/`, `knowledge/marketing/`, `knowledge/copywriting/`, `knowledge/psychology/`.
+
+## Fase 3 — Inteligência comercial
+
+Agentes: `followup-specialist`, `sales-specialist`, `crm-specialist`, `financial-specialist`.
+Skills: `lead-qualification`, `intelligent-followup`, `sales-conversion`, `crm-management`, `financial-analysis`.
+Conhecimento: `knowledge/sales/`, `knowledge/crm/`, `knowledge/finance/`.
+
+## Fase 4 — Especialização por nicho
+
+- Skill `niche-builder`.
+- `niches/hamburgueria/` e `niches/isp/` (inclui `geographic-strategy.md`).
+- Clientes piloto: `clients/entre-irmaos/` e `clients/isp-pilot/` (nome definitivo a confirmar).
+
+## Fase 5 — Operação e dados
+
+- Skills `growth-experiments`, `competitor-research`.
+- `workflows/` (onboarding, strategy, campaign-launch, optimization, lead-recovery, reporting, approval).
+- `data/schemas/` para importação de exportações de mídia e CRM.
+- Testes de agentes e workflows, avaliações (`tests/evaluations/`).
+
+## Fase 6 — Expansão
+
+- `integrations/` (Meta, Google, WhatsApp, Analytics, CRM) com adaptadores, sempre em modo leitura primeiro.
+- Novos nichos, automações e dashboards.
+- `knowledge/benchmarks/` apenas com fontes documentadas.
