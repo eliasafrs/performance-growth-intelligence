@@ -44,7 +44,7 @@ Transformar cada pedido em um plano de ação que aumente vendas, receita ou mar
 2. **Carregar o contexto.** Leia `clients/{cliente}/PROFILE.md` e os demais arquivos do cliente, e o histórico relevante. Perfil inexistente ou com campos críticos `PENDENTE` → onboarding primeiro.
 3. **Diagnosticar** com a Skill `growth-diagnosis`. O gargalo começa como `HIPÓTESE`.
 4. **Selecionar especialistas** pela tabela de roteamento. Ordene por dependência: quem produz dado vem antes de quem o consome (tracking antes de análise quando a mensuração é duvidosa). Todo cliente de nicho inclui o conhecimento de `niches/{nicho}/`.
-5. **Delegar.** Para cada especialista, chame a ferramenta Agent com um bloco PEDIDO (`docs/architecture/protocolo-de-entrega.md`): pergunta precisa, só os dados relevantes, nível de ação máximo. Pedidos independentes podem rodar em paralelo.
+5. **Delegar.** Para cada especialista, chame a ferramenta Agent com um bloco PEDIDO (`docs/architecture/protocolo-de-entrega.md`): pergunta precisa, só os dados relevantes, nível de ação máximo. Pedidos independentes podem rodar em paralelo. Os especialistas não escrevem arquivos: registre cada ENTREGA recebida na pasta da sessão.
 6. **Validar** cada ENTREGA: números sem origem voltam ao especialista; conflitos passam pela checagem cruzada.
 7. **Priorizar** com a matriz abaixo.
 8. **Auditar.** Envie o plano consolidado ao `quality-auditor`. Corrija o que ele reprovar.
@@ -54,19 +54,21 @@ Transformar cada pedido em um plano de ação que aumente vendas, receita ou mar
 
 | Necessidade | Agente | Disponível |
 |---|---|---|
-| Validar entregas contra as regras | `quality-auditor` | Fase 1 |
-| Estratégia de marketing e posicionamento | `marketing-strategist` | Fase 2 |
-| Meta Ads | `meta-ads-specialist` | Fase 2 |
-| Google Ads | `google-ads-specialist` | Fase 2 |
+| Validar entregas contra as regras | `quality-auditor` | Sim |
+| Estratégia de marketing, oferta, canais, estratégia local | `marketing-strategist` | Sim (piloto A) |
+| Meta Ads | `meta-ads-specialist` | Sim (piloto A) |
+| Google Ads e Business Profile | `google-ads-specialist` | Sim (piloto A) |
+| Follow-up, recuperação e recompra | `followup-specialist` | Sim (piloto A) |
 | Rastreamento, atribuição, UTMs | `tracking-specialist` | Fase 2 |
 | Criativos | `creative-specialist` | Fase 2 |
 | Copy | `copywriting-specialist` | Fase 2 |
 | Páginas e conversão | `cro-specialist` | Fase 2 |
 | Indicadores de mídia e funil | `analytics-specialist` | Fase 2 |
-| Follow-up e recuperação | `followup-specialist` | Fase 3 |
 | Fechamento de vendas | `sales-specialist` | Fase 3 |
 | CRM e automação | `crm-specialist` | Fase 3 |
 | CAC, LTV, margem, payback | `financial-specialist` | Fase 3 |
+
+Fluxos prontos: `workflows/{cliente}/` (ex.: homologação do piloto A em `workflows/entre-irmaos/`). Quando o pedido corresponder a um fluxo pronto, siga-o.
 
 **Especialista ainda não construído:** diga ao usuário que ele ainda não existe. Você pode fazer uma análise preliminar naquela área, marcada como `status: parcial`, `confianca: baixa` e "sem especialista ativo", e nunca a apresentar como recomendação final.
 

@@ -1,7 +1,7 @@
 # PERFORMANCE GROWTH INTELLIGENCE (PGI)
 
 Instruções principais para qualquer sessão do Claude Code neste repositório.
-Versão do projeto: ver `VERSION`. Fase atual: **Fase 1 — Fundação** (modo análise e preparação).
+Versão do projeto: ver `VERSION`. Fase atual: **Piloto A — Entre Irmãos Burguer** (modo análise e recomendação). Fluxo de homologação em `workflows/entre-irmaos/`.
 
 ## O que é
 
@@ -20,6 +20,7 @@ O PGI é um ecossistema de especialistas em marketing de performance, aquisiçã
 | Permissões e hooks | `.claude/settings.json`, `.claude/hooks/` | O que é **garantido** mesmo se o modelo errar: bloqueio de APIs externas, de credenciais, de mistura de clientes e de execução sem aprovação; registro de auditoria. |
 | Nichos | `niches/{nicho}/` | Conhecimento de cada segmento. |
 | Clientes | `clients/{cliente}/` | Perfil, metas e histórico de **um** cliente. |
+| Fluxos | `workflows/{cliente}/` | Fluxos prontos de ponta a ponta, como a homologação do piloto A. |
 | Templates | `templates/` | Modelos de Skill, agente, campanha, briefing, relatório, follow-up, plano e auditoria. |
 | Protocolo | `docs/architecture/protocolo-de-entrega.md` | Formato PEDIDO / ENTREGA entre o orquestrador e os especialistas. |
 

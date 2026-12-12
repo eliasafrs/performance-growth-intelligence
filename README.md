@@ -13,6 +13,7 @@ Disponível nesta fase:
 - `growth-orchestrator`: ponto de entrada; diagnostica, aciona especialistas e consolida planos.
 - `quality-auditor`: confere cada entrega contra as regras antes de ela chegar a você.
 - Skills `client-onboarding` e `growth-diagnosis`.
+- Piloto A (Entre Irmãos Burguer): `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist` e `followup-specialist`, com o nicho hamburgueria, o perfil do cliente e o fluxo de homologação em `workflows/entre-irmaos/`.
 - Governança por rules, permissões e hooks.
 - Templates de Skill, agente, nicho, cliente, campanha, briefing, relatório e follow-up.
 

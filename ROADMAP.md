@@ -15,12 +15,13 @@ Cada fase termina com apresentação dos resultados, testes e aprovação antes 
 - [x] Definições da v1 registradas (ADR 0004)
 - [ ] Aprovação da fase
 
-## Piloto A — Entre Irmãos Burguer (próximo, ADR 0004)
+## Piloto A — Entre Irmãos Burguer (atual, ADR 0004)
 
 - Onboarding do cliente em `clients/entre-irmaos/` e nicho `niches/hamburgueria/`.
 - Agentes do piloto: `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `followup-specialist`, com suas Skills.
 - Fluxo de homologação em `workflows/entre-irmaos/`: diagnóstico, aquisição, estratégia local e follow-up, consolidados em um plano único.
 - Somente análise e recomendação.
+- [x] Estrutura pronta (v0.2.0) · [ ] Rodada 0 da homologação · [ ] Respostas do dono · [ ] Rodada 1 · [ ] Aprovação do piloto
 
 ## Fase 2 — Especialistas centrais
 
