@@ -10,7 +10,7 @@
 | 2 | Perguntou sobre produto e sumiu | Atendimento | Responder e levar ao pedido | Minutos depois | 1 | Sem resposta no turno |
 | 3 | Iniciou pedido e não finalizou | Atendimento | Tirar a dúvida que travou | Minutos depois | 1 | Sem resposta |
 | 4 | Não concluiu pagamento | Atendimento | Facilitar pagamento | Poucos minutos | 2 | Sem resposta ou desistência |
-| 5 | Pedido entregue | Atendimento, se na janela do canal | Saber como foi; pedir avaliação se positivo | Depois da entrega | 1 | Uma mensagem |
+| 5 | Pedido entregue | Atendimento, se na janela do canal | Saber como foi; pedir avaliação a todos, sem filtrar por satisfação e sem incentivo | Depois da entrega | 1 | Uma mensagem |
 | 6 | Cliente recorrente | Promocional: exige consentimento | Lembrar no dia habitual | Semanal no máximo | 1 por semana | Pedido de parar |
 | 7 | Comprou um produto específico | Promocional: exige consentimento | Sugerir complemento ou novidade relacionada | Próxima janela de compra | 1 | Pedido de parar |
 | 8 | Inativo | Promocional: exige consentimento | Reativar com novidade (sem desconto não autorizado) | ~30 dias sem pedido | 2 (ex.: 30 e 60 dias) | Sem resposta após o segundo |

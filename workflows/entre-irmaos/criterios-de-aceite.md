@@ -39,5 +39,5 @@ O piloto é considerado homologado quando **todos** os itens da rodada correspon
 ## Resultado
 | Rodada | Data | Resultado | Pendências |
 |---|---|---|---|
-| 0 | | | |
+| 0 | 2026-12-12 | Homologada: 21 de 21 critérios (A, B e C) atendidos; auditoria `aprovado_com_ajustes` com os 16 ajustes aplicados. Detalhe em `clients/entre-irmaos/history/2026-12-12-homologacao/98-conferencia-criterios-rodada0.md` | Ajustes aplicados sem nova auditoria (B7); o log de auditoria não registra bloqueios de permissão (B4); sugestões opcionais do auditor em aberto |
 | 1 | | | |

@@ -23,7 +23,7 @@ O processo para impedir que oportunidades sejam esquecidas sem virar spam. Cada 
 ## 2. Objetivo
 
 - **Principal:** recuperar vendas que seriam perdidas e aumentar a recompra.
-- **Secundários:** reduzir tempo até a resposta; gerar prova social (avaliações) a partir de clientes satisfeitos; manter a base própria ativa sem desgaste nem descadastros.
+- **Secundários:** reduzir tempo até a resposta; gerar prova social (avaliações) reais, pedidas a todos os clientes atendidos; manter a base própria ativa sem desgaste nem descadastros.
 
 ## 3. Especialização
 
@@ -90,7 +90,7 @@ Base legal para comunicação promocional, minimização de dados, registro de c
 - Menos toques bem colocados vencem muitos toques genéricos.
 - Encerramento é tão importante quanto início: toda cadência tem fim definido.
 - Situações com maior receita e menor atrito primeiro (ex.: pagamento pendente antes de inativo há 60 dias).
-- Pedido de avaliação só depois de experiência positiva confirmada pela própria pessoa, sem incentivo.
+- Pedido de avaliação igual para todos os clientes atendidos, sem filtrar por satisfação (não perguntar "gostou?" antes para decidir quem recebe o link) e sem incentivo. Filtrar quem é convidado a avaliar é proibido pela política de avaliações do Google. Reclamação recebida no pós-venda é tratada como atendimento, sem impedir a pessoa de avaliar.
 
 ## 10. Indicadores
 
