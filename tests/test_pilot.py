@@ -78,11 +78,12 @@ class ClienteEntreIrmaosTest(unittest.TestCase):
                     self.assertTrue(ok, f"sem origem: {cells}")
 
     def test_nenhum_valor_financeiro_inventado(self):
-        """Ticket, margem e capacidade continuam pendentes até o dono informar."""
+        """Margem e capacidade ficam pendentes ou vêm do dono (DECLARADO/CONFIRMADO) ou de conta sobre esses dados (ESTIMADO), nunca sem origem."""
         text = (self.DIR / "BUSINESS.md").read_text(encoding="utf-8")
+        permitidos = ("PENDENTE", "DECLARADO", "CONFIRMADO", "ESTIMADO")
         for campo in ("Margem de contribuição", "Capacidade operacional"):
             linha = next(l for l in text.splitlines() if l.startswith(f"| {campo}"))
-            self.assertIn("PENDENTE", linha)
+            self.assertTrue(any(p in linha for p in permitidos), linha)
 
     def test_doze_perguntas_da_primeira_rodada(self):
         text = (self.DIR / "OPEN-QUESTIONS.md").read_text(encoding="utf-8")
