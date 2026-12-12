@@ -1,0 +1,27 @@
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/secrets/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Auditoria e estado de sessão (podem conter caminhos e metadados de clientes)
+logs/*
+!logs/.gitkeep
+
+# Dados importados e processados (podem conter dados pessoais de leads, LGPD)
+data/imports/*
+data/processed/*
+!data/imports/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+Thumbs.db

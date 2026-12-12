@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""PostToolUse — registro de operações.
+
+Grava uma linha JSON por chamada de ferramenta em logs/audit.jsonl:
+data/hora (UTC), sessão, agente, ferramenta, alvo (arquivo, URL ou comando resumido)
+e cliente envolvido. Nunca grava conteúdo de arquivos nem resultados de ferramentas.
+Credenciais são mascaradas. logs/ fica fora do Git.
+
+Falhas de gravação nunca interrompem a sessão.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _pgi_common as c  # noqa: E402
+
+MAX_TARGET = 200
+
+
+def summarize_target(tool_name: str, tool_input: dict) -> str:
+    for key in ("file_path", "notebook_path", "path", "url", "pattern", "query"):
+        if isinstance(tool_input.get(key), str):
+            value = tool_input[key]
+            if key in ("file_path", "notebook_path", "path"):
+                value = c.relative_path(value)
+            return value[:MAX_TARGET]
+    if tool_name == "Bash":
+        return str(tool_input.get("command", ""))[:MAX_TARGET]
+    if tool_name == "Agent":
+        return str(tool_input.get("subagent_type") or tool_input.get("description") or "")[:MAX_TARGET]
+    return ""
+
+
+def main() -> None:
+    try:
+        event = c.read_event()
+        tool_name = str(event.get("tool_name", ""))
+        tool_input = event.get("tool_input") or {}
+        if not isinstance(tool_input, dict):
+            tool_input = {}
+        paths = c.target_paths(tool_name, tool_input)
+        record = {
+            "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "session": c.safe_session_id(event),
+            "agent": event.get("agent_type") or "principal",
+            "tool": tool_name,
+            "target": c.redact(summarize_target(tool_name, tool_input)),
+            "client": ",".join(sorted(c.clients_in(paths))) or None,
+        }
+        log_dir = c.project_dir() / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        with (log_dir / "audit.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception as exc:  # o registro nunca derruba a sessão
+        print(f"[PGI] audit-logger: falha ao registrar ({type(exc).__name__})", file=sys.stderr)
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

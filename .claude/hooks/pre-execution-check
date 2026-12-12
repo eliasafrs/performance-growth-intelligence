@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""PreToolUse — prevenção de execução indevida (Fase 1).
+
+Bloqueia:
+1. Chamadas a APIs que executam ações reais (anúncios, mensagens, CRM), por Bash, WebFetch ou MCP.
+2. Comandos de rede no Bash (curl, wget, ssh...).
+3. Leitura ou edição de arquivos de credenciais.
+4. Gravação de padrões de credenciais em qualquer arquivo.
+5. Acesso a mais de um cliente em clients/ na mesma sessão (isolamento de clientes).
+
+Regras correspondentes: .claude/rules/security.md, client-isolation.md, approval-policy.md.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _pgi_common as c  # noqa: E402
+
+WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+
+
+def check_api_domains(tool_name: str, texts: list[str]) -> None:
+    joined = "\n".join(texts).lower()
+    for domain in c.BLOCKED_API_DOMAINS:
+        if domain in joined:
+            c.deny(
+                f"Acesso a {domain} bloqueado. Na Fase 1 o PGI não se conecta a APIs de anúncios, "
+                "mensagens ou CRM. Peça ao responsável os dados exportados em arquivo."
+            )
+
+
+def check_mcp(tool_name: str) -> None:
+    name = tool_name.lower()
+    risky = ("meta", "facebook", "instagram", "google_ads", "googleads", "google-ads",
+             "whatsapp", "hubspot", "pipedrive", "rdstation", "rd_station", "kommo")
+    if tool_name.startswith("mcp__") and any(r in name for r in risky):
+        c.deny(
+            f"Ferramenta {tool_name} bloqueada. Integrações com plataformas de anúncios, "
+            "mensagens e CRM só a partir da Fase 6, com aprovação explícita."
+        )
+
+
+def check_bash(command: str) -> None:
+    if c.NETWORK_COMMANDS.search(command) or c.INLINE_NETWORK.search(command):
+        c.deny(
+            "Comando de rede bloqueado no Bash. Para consultar documentação oficial use a "
+            "ferramenta WebFetch; integrações externas não são permitidas na Fase 1."
+        )
+    for token in command.replace("'", " ").replace('"', " ").split():
+        if c.SECRET_FILE.search(token.strip(";|&<>")):
+            c.deny("Comandos que leem ou alteram arquivos de credenciais são bloqueados.")
+
+
+def check_secret_files(paths: list[str]) -> None:
+    for p in paths:
+        if c.SECRET_FILE.search(p):
+            c.deny(f"Acesso a {p} bloqueado: arquivos de credenciais só são manipulados por pessoas.")
+
+
+def check_credentials_in_content(tool_name: str, tool_input: dict) -> None:
+    if tool_name not in WRITE_TOOLS and tool_name != "Bash" and not tool_name.startswith("mcp__"):
+        return
+    keys = ("content", "new_string", "new_source", "edits", "command")
+    texts = [s for k in keys for s in c.iter_strings(tool_input.get(k))]
+    if tool_name.startswith("mcp__"):
+        texts = list(c.iter_strings(tool_input))
+    for t in texts:
+        label = c.find_credential(t)
+        if label:
+            c.deny(
+                f"O conteúdo parece conter uma credencial ({label}). Credenciais nunca vão para "
+                "arquivos, relatórios ou logs; use variáveis de ambiente fora do repositório."
+            )
+
+
+def check_client_isolation(event: dict, paths: list[str]) -> None:
+    touched = c.clients_in(paths)
+    if not touched:
+        return
+    state_file = c.state_dir() / f"{c.safe_session_id(event)}.json"
+    state = {}
+    if state_file.exists():
+        try:
+            state = json.loads(state_file.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            state = {}
+    current = state.get("client")
+    if len(touched) > 1:
+        c.deny(f"Uma ação não pode envolver mais de um cliente ao mesmo tempo ({', '.join(sorted(touched))}).")
+    client = next(iter(touched))
+    if current and current != client:
+        c.deny(
+            f"Esta sessão já trabalha com o cliente '{current}'. Para trabalhar com '{client}', "
+            "encerre esta sessão e abra outra. Dados de clientes diferentes não se misturam."
+        )
+    if not current:
+        state["client"] = client
+        state_file.write_text(json.dumps(state), encoding="utf-8")
+
+
+def main() -> None:
+    event = c.read_event()
+    tool_name = str(event.get("tool_name", ""))
+    tool_input = event.get("tool_input") or {}
+    if not isinstance(tool_input, dict):
+        tool_input = {}
+
+    texts = list(c.iter_strings(tool_input))
+    paths = c.target_paths(tool_name, tool_input)
+
+    check_mcp(tool_name)
+    # Documentos podem citar domínios de API; só chamadas reais são bloqueadas.
+    if tool_name in ("Bash", "WebFetch") or tool_name.startswith("mcp__"):
+        check_api_domains(tool_name, texts)
+    if tool_name == "Bash":
+        check_bash(str(tool_input.get("command", "")))
+    check_secret_files(paths)
+    check_credentials_in_content(tool_name, tool_input)
+    check_client_isolation(event, paths)
+    c.allow_silently()
+
+
+if __name__ == "__main__":
+    main()
