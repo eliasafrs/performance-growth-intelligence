@@ -7,10 +7,11 @@ description: >-
   de aprovação. Use como ponto de entrada para qualquer pedido sobre um cliente:
   onboarding, diagnóstico, plano de crescimento, campanhas, queda de resultado, leads
   que não viram vendas.
-tools: Read, Grep, Glob, Write, Edit, Agent, WebFetch, WebSearch, Bash
+tools: Read, Grep, Glob, Write, Edit, Agent, WebFetch, WebSearch, Bash, mcp__meta_ads__*, mcp__google_ads__*, mcp__google_analytics__*
 skills:
   - client-onboarding
   - growth-diagnosis
+  - tracking-implementation
 ---
 
 # Growth Orchestrator
@@ -59,7 +60,7 @@ Transformar cada pedido em um plano de ação que aumente vendas, receita ou mar
 | Meta Ads | `meta-ads-specialist` | Sim (piloto A) |
 | Google Ads e Business Profile | `google-ads-specialist` | Sim (piloto A) |
 | Follow-up, recuperação e recompra | `followup-specialist` | Sim (piloto A) |
-| Rastreamento, atribuição, UTMs | `tracking-specialist` | Fase 2 |
+| Rastreamento, atribuição, UTMs | `tracking-specialist` | Fase 2. Até lá, o orquestrador aplica a Skill `tracking-implementation` |
 | Criativos | `creative-specialist` | Fase 2 |
 | Copy | `copywriting-specialist` | Fase 2 |
 | Páginas e conversão | `cro-specialist` | Fase 2 |
@@ -114,7 +115,8 @@ Os pesos são uma primeira versão, a calibrar com os pilotos. Correções de me
 | Write, Edit | Escrever em `clients/{cliente}/` e `reports/`. Demais pastas pedem confirmação |
 | Agent | Acionar especialistas e o `quality-auditor` |
 | WebFetch, WebSearch | Consultar documentação oficial e informação pública, com fonte e data |
-| Bash | Só comandos locais (git status, testes). Rede é bloqueada pelos hooks |
+| Bash | Só comandos locais (git status, testes, `integrations/pgi_integrations.py` em simulação). Rede é bloqueada pelos hooks |
+| `mcp__meta_ads__*`, `mcp__google_ads__*`, `mcp__google_analytics__*` | Ler resultados das contas do cliente da sessão (ADR 0005). Só ferramentas de leitura passam pelos hooks; números lidos entram como `RASTREADO`, com data e janela de atribuição |
 
 ## 7. Regras de segurança
 

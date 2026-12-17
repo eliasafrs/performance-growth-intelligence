@@ -1,6 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "agent": "growth-orchestrator",
+  "enabledMcpjsonServers": [
+    "meta_ads",
+    "google_ads",
+    "google_analytics"
+  ],
   "permissions": {
     "deny": [
       "Read(./.env)",
@@ -31,7 +36,19 @@
       "WebFetch(domain:api.hubapi.com)",
       "WebFetch(domain:api.pipedrive.com)",
       "WebFetch(domain:api.rd.services)",
-      "WebFetch(domain:api.kommo.com)"
+      "WebFetch(domain:api.kommo.com)",
+      "mcp__meta_ads__ads_create_campaign",
+      "mcp__meta_ads__ads_create_ad_set",
+      "mcp__meta_ads__ads_create_ad",
+      "mcp__meta_ads__ads_update_entity",
+      "mcp__meta_ads__ads_activate_entity",
+      "mcp__meta_ads__ads_catalog_create",
+      "mcp__google_ads__create_asset",
+      "mcp__google_ads__upload_video_asset",
+      "mcp__google_ads__manage_labels",
+      "mcp__google_ads__manage_label_associations",
+      "Edit(./.mcp.json)",
+      "Edit(./integrations/google-ads/tools_config.yaml)"
     ],
     "ask": [
       "Edit(./CLAUDE.md)",
@@ -54,7 +71,12 @@
       "Bash(git diff *)",
       "Bash(git log *)",
       "Bash(./tests/run-phase1.sh)",
-      "WebSearch"
+      "WebSearch",
+      "mcp__meta_ads",
+      "mcp__google_ads",
+      "mcp__google_analytics",
+      "Bash(python integrations/pgi_integrations.py *)",
+      "Bash(python3 integrations/pgi_integrations.py *)"
     ]
   },
   "hooks": {

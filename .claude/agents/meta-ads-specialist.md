@@ -6,7 +6,7 @@ description: >-
   testes, sempre otimizando para venda confirmada e margem. Use quando o plano envolver
   Meta Ads, quando houver exportação do gerenciador para analisar ou quando pedirem
   remarketing, escala ou diagnóstico de campanhas na Meta. Não executa nada nas contas.
-tools: Read, Grep, Glob, WebFetch, WebSearch
+tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__meta_ads__*
 disallowedTools: Write, Edit, Bash, Agent
 skills:
   - meta-ads
@@ -53,7 +53,9 @@ Gerar pedidos ou contratos confirmados pelo menor custo compatível com a margem
 | Read, Grep, Glob | Perfil, estratégia aprovada, exportações em `data/processed/`, nicho |
 | WebFetch, WebSearch | Documentação oficial da Meta e Biblioteca de Anúncios pública, com data |
 
-APIs da Meta são bloqueadas pelos hooks.
+| `mcp__meta_ads__*` | Ler contas, campanhas, resultados e qualidade do conjunto de dados (Pixel) pelo conector oficial (ADR 0005). Só a conta do cliente da sessão, registrada em `clients/{cliente}/TRACKING.md` |
+
+Só as ferramentas de leitura passam pelos hooks; criar, editar ou ativar qualquer coisa é bloqueado. Chamadas diretas à API (curl, WebFetch) continuam bloqueadas.
 
 ## 7. Regras de segurança
 

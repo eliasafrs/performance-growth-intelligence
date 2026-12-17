@@ -1,0 +1,11 @@
+# Configuração do servidor MCP oficial do Google Ads (googleads/google-ads-mcp) para o PGI.
+# Só os namespaces de leitura ficam ligados. Os de alteração (assets, labels) ficam
+# desligados aqui E bloqueados pelos hooks (ADR 0005). Ligar qualquer um deles exige
+# um ADR novo e a execução ligada em .claude/hooks/execution-policy.json.
+# Formato: https://github.com/googleads/google-ads-mcp (verificado em 2026-12-17).
+namespaces:
+  customers: true
+  search: true
+  metadata: true
+  assets: false
+  labels: false

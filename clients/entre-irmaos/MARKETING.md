@@ -7,11 +7,11 @@
 |---|---|---|---|---|
 | Conta Meta Ads / Business Manager | Sim: há investimento mensal de R$ 450 no Meta | PENDENTE (S6) | — | DECLARADO · dono (resposta 8) · 2026-12-12 |
 | Conta Google Ads | Sim: há investimento mensal de R$ 150 no Google | PENDENTE (S6) | — | DECLARADO · dono (resposta 8) · 2026-12-12 |
-| Acesso só de leitura | Dono disse "sim". Leitura: aceita dar acesso de leitura (`HIPÓTESE`). Nesta fase o acesso vira exportações e prints enviados pelo dono, sem API | PENDENTE | — | DECLARADO · dono (resposta 9) · 2026-12-12 |
+| Acesso só de leitura | Dono disse "sim". Leitura: aceita dar acesso de leitura (`HIPÓTESE`). Desde o ADR 0005 (2026-12-17) a leitura pode ser feita pelos conectores oficiais, com o usuário do Eliasaf adicionado às contas | PENDENTE | — | DECLARADO · dono (resposta 9) · 2026-12-12 |
 | Instagram | **Oficial: @entreirmaosburguers.oficial** (o mesmo linkado no site). Se @entreirmaosburguer ainda existe: PENDENTE (S11) | PENDENTE | instagram.com/entreirmaosburguers.oficial | DECLARADO · dono (resposta 1) · 2026-12-12; PÚBLICO · site · 2026-12-12 |
 | Facebook | Nenhum link no site | PENDENTE | — | PÚBLICO · site entreirmaosburguer.com.br · 2026-12-12 |
 | Site | Sim: Início, Cardápio, Nossa história, Contato; carrinho ("Meu pedido") que finaliza no WhatsApp; link para o iFood. Não publica horário, área, taxa de entrega nem formas de pagamento | PENDENTE | entreirmaosburguer.com.br | PÚBLICO · site · 2026-12-12 (conferido de novo na rodada 1) |
-| Plataforma do site | PENDENTE | PENDENTE | — | — |
+| Plataforma do site | Feito no Lovable, publicado em hospedagem cPanel | Sim | — | DECLARADO · Eliasaf · 2026-12-17 |
 | Landing pages | Nenhuma além do site | — | — | PÚBLICO · site · 2026-12-12 |
 | Google Business Profile | O site linka o endereço no Google Maps; perfil, nota e avaliações não verificados | PENDENTE | — | PÚBLICO · site · 2026-12-12 |
 | Pixel da Meta, GA4, GTM | PENDENTE (código do site não lido) | PENDENTE | — | — |

@@ -13,5 +13,19 @@
 | Consentimento de cookies | PENDENTE | — | |
 | Contagem por canal | Só aproximada: balcão "a maior parte", WhatsApp "uns 30" (provavelmente por mês, `HIPÓTESE`), iFood no 1º mês | DECLARADO | Resposta 2 (dono, via Eliasaf, 2026-12-12) |
 
+## Contas e conectores (ADR 0005)
+
+Só IDs que não são segredo. Credenciais ficam no `.env` local com o prefixo `ENTRE_IRMAOS_`.
+
+| Plataforma | Conta / ID | Conector | Situação | Origem |
+|---|---|---|---|---|
+| Meta Ads | Conta de anúncios 942141925372417, portfólio "Entre Irmãos Burguer" (pré-paga; verificação do negócio pendente) | `meta_ads` | Não conectado (Etapa 2) | DECLARADO · Eliasaf · 2026-12-12 |
+| Google Ads | Conta Google do negócio informada pelo Eliasaf; ID da conta PENDENTE | `google_ads` | Não conectado (Etapa 2) | DECLARADO · Eliasaf · 2026-12-17 |
+| GA4 | PENDENTE (criar na Etapa 3) | `google_analytics` | — | — |
+| Tag Manager | PENDENTE (criar na Etapa 3) | — | — | — |
+| Pixel / conjunto de dados | PENDENTE (criar na Etapa 3) | — | — | — |
+| Site | Lovable + cPanel; Tag Manager entra pelo Lovable (`docs/integrations/guia-medicao-site.md`) | — | — | DECLARADO · Eliasaf · 2026-12-17 |
+| Pedidos confirmados | `data/imports/entre-irmaos/pedidos-confirmados.csv` (modelo em `templates/`) | `integrations/pgi_integrations.py` | Planilha ainda não adotada | — |
+
 ## Confiabilidade da mensuração
 **Não confiável** · 2026-12-12 (rodada 1). Não há ticket médio nem número de pedidos por canal. Os números disponíveis são declarações aproximadas. R$ 600/mês em mídia (`DECLARADO`) rodam sem nenhuma medição conhecida de pedido confirmado. Nenhum custo por pedido pode ser medido até haver registro de pedido com canal, valor e origem.

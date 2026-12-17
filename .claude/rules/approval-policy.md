@@ -9,10 +9,12 @@
 | 3 | **Preparar alteração**: escrever a alteração exata, pronta para aplicar (estrutura de campanha, mensagem, regra de CRM) | Permitido, sempre como documento |
 | 4 | **Solicitar aprovação**: apresentar a alteração preparada ao responsável | Permitido |
 | 5 | **Executar**: aplicar a alteração em sistema externo | **Bloqueado** **[hook]** |
-| 6 | **Verificar resultado**: conferir o efeito da execução | Só sobre dados fornecidos pelo usuário |
+| 6 | **Verificar resultado**: conferir o efeito da execução | Sobre dados fornecidos pelo usuário ou lidos pelos conectores oficiais (ADR 0005) |
 
 ## O que é ação de execução
-Qualquer coisa que altere algo fora do repositório: criar, pausar ou editar campanhas, anúncios, públicos, orçamentos ou lances; enviar mensagens a leads ou clientes; criar ou mover registros no CRM; publicar conteúdo; alterar tags ou pixels.
+Qualquer coisa que altere algo fora do repositório: criar, pausar ou editar campanhas, anúncios, públicos, orçamentos ou lances; enviar mensagens a leads ou clientes; criar ou mover registros no CRM; publicar conteúdo; alterar tags ou pixels; enviar eventos de conversão (Conversions API, conversões offline).
+
+Ler dados pelos conectores oficiais (ADR 0005) é nível 1 (analisar), não execução.
 
 ## Como uma alteração é preparada (nível 3)
 Toda alteração preparada é um documento em `clients/{cliente}/history/` contendo:

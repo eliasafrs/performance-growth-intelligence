@@ -23,6 +23,7 @@ O PGI é um ecossistema de especialistas em marketing de performance, aquisiçã
 | Fluxos | `workflows/{cliente}/` | Fluxos prontos de ponta a ponta, como a homologação do piloto A. |
 | Templates | `templates/` | Modelos de Skill, agente, campanha, briefing, relatório, follow-up, plano e auditoria. |
 | Protocolo | `docs/architecture/protocolo-de-entrega.md` | Formato PEDIDO / ENTREGA entre o orquestrador e os especialistas. |
+| Conectores | `.mcp.json`, `.claude/hooks/integrations-policy.json`, `integrations/` | Leitura de Meta, Google Ads e GA4; pedidos confirmados e Conversions API (ADR 0005). |
 
 Agentes e Skills ainda não construídos estão listados no `ROADMAP.md`. O orquestrador avisa quando um pedido precisa de um especialista que ainda não existe.
 
@@ -36,7 +37,11 @@ Estão em `.claude/rules/` e valem para todo agente e Skill:
 - `client-isolation.md`: um cliente por sessão; nada passa de um cliente para outro.
 - `marketing-standards.md`: lead não é venda, ROAS não é lucro, gargalo antes de orçamento, capacidade antes de escala.
 
-Resumo do que nunca acontece nesta fase: publicar ou alterar campanhas, mudar orçamentos ou lances, enviar mensagens a leads, alterar CRM, conectar APIs externas, gravar credenciais em arquivos.
+Resumo do que nunca acontece nesta fase: publicar ou alterar campanhas, mudar orçamentos ou lances, enviar mensagens a leads, alterar CRM, enviar conversões às plataformas, gravar credenciais em arquivos.
+
+## Integrações (ADR 0005)
+
+Meta Ads, Google Ads e GA4 estão ligados **em modo leitura** pelos conectores MCP oficiais (`.mcp.json`). Os hooks só deixam passar as ferramentas de leitura listadas em `.claude/hooks/integrations-policy.json`. Números lidos entram como `RASTREADO`. Guias: `docs/integrations/guia-conexao.md` (conectar) e `docs/integrations/guia-medicao-site.md` (Pixel, GA4 e Tag Manager). Pedidos confirmados e Conversions API: `integrations/README.md`.
 
 ## Como criar um agente ou uma Skill
 

@@ -169,6 +169,45 @@ def clients_in(paths: Iterable[str]) -> set[str]:
     return found
 
 
+# ---------------------------------------------------------------------------
+# Conectores MCP das plataformas (ADR 0005). Política em integrations-policy.json.
+# ---------------------------------------------------------------------------
+def load_integrations_policy() -> dict[str, Any]:
+    path = Path(__file__).resolve().parent / "integrations-policy.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("servidores", {})
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return {}
+
+
+def split_mcp_name(tool_name: str) -> tuple[str, str] | None:
+    """mcp__servidor__ferramenta -> (servidor, ferramenta)."""
+    if not tool_name.startswith("mcp__"):
+        return None
+    parts = tool_name.split("__", 2)
+    if len(parts) != 3 or not parts[1] or not parts[2]:
+        return None
+    return parts[1], parts[2]
+
+
+def mcp_integration(tool_name: str) -> tuple[str, bool] | None:
+    """Se a ferramenta é de um conector da política, devolve (servidor, é_leitura).
+
+    Fail-closed: ferramenta de servidor conhecido que não bate com nenhum padrão de leitura
+    é tratada como escrita.
+    """
+    split = split_mcp_name(tool_name)
+    if split is None:
+        return None
+    server, tool = split
+    policy = load_integrations_policy().get(server)
+    if not isinstance(policy, dict):
+        return None
+    patterns = policy.get("leitura") or []
+    is_read = any(re.search(p, tool) for p in patterns if isinstance(p, str))
+    return server, is_read
+
+
 def state_dir() -> Path:
     d = project_dir() / "logs" / ".session-state"
     d.mkdir(parents=True, exist_ok=True)

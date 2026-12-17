@@ -23,6 +23,14 @@ Cada fase termina com apresentação dos resultados, testes e aprovação antes 
 - Somente análise e recomendação.
 - [x] Estrutura pronta (v0.2.0) · [ ] Rodada 0 da homologação · [ ] Respostas do dono · [ ] Rodada 1 · [ ] Aprovação do piloto
 
+## Integrações com Meta e Google (antecipadas, ADR 0005)
+
+- [x] Etapa 1 — ADR 0005, hooks com política de leitura, `.mcp.json` com os conectores oficiais, `integrations/` (pedidos confirmados e Conversions API em simulação), Skill `tracking-implementation`, guias e testes (v0.3.0)
+- [ ] Etapa 2 — Conectar em leitura na máquina do responsável (`docs/integrations/guia-conexao.md`)
+- [ ] Etapa 3 — Tag Manager, Pixel e GA4 no site do Entre Irmãos (`docs/integrations/guia-medicao-site.md`)
+- [ ] Etapa 4 — Planilha de pedidos confirmados em uso; envio à Conversions API só com ADR que ligue esse tipo de execução e aprovação por envio
+- Depois: escrita nas contas com aprovação por ação, WhatsApp, conversões offline do Google, painel
+
 ## Fase 2 — Especialistas centrais
 
 Agentes: `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `tracking-specialist`, `creative-specialist`, `copywriting-specialist`, `cro-specialist`, `analytics-specialist`.
@@ -50,6 +58,6 @@ Conhecimento: `knowledge/sales/`, `knowledge/crm/`, `knowledge/finance/`.
 
 ## Fase 6 — Expansão
 
-- `integrations/` (Meta, Google, WhatsApp, Analytics, CRM) com adaptadores, sempre em modo leitura primeiro.
+- `integrations/` para WhatsApp e CRM, sempre em modo leitura primeiro (Meta, Google Ads e GA4 foram antecipados pelo ADR 0005).
 - Novos nichos, automações e dashboards.
 - `knowledge/benchmarks/` apenas com fontes documentadas.

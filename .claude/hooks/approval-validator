@@ -2,8 +2,10 @@
 """PreToolUse — aprovação de ações externas.
 
 Uma "ação de execução" (nível 5 da política de aprovação) é qualquer chamada que altere
-algo fora do repositório: scripts em integrations/, comandos com --execute/--apply/--send,
-ou ferramentas MCP com verbos de escrita (create, update, delete, send, publish, pause...).
+algo fora do repositório: comandos com --execute/--apply/--send/--publish (os scripts de
+integrations/ só enviam dados com --send), ferramentas dos conectores de
+integrations-policy.json que não sejam de leitura, ou outras ferramentas MCP com verbos de
+escrita (create, update, delete, send, publish, pause...).
 
 Regra:
 - Se a execução estiver desligada em execution-policy.json (padrão da Fase 1), toda ação
@@ -29,7 +31,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _pgi_common as c  # noqa: E402
 
 EXECUTION_FLAGS = re.compile(r"(?:^|\s)--(?:execute|apply|send|publish|commit-changes)\b")
-INTEGRATION_SCRIPT = re.compile(r"(?:^|[\s/])integrations/[^\s]+")
 MCP_WRITE_VERBS = re.compile(
     r"(?:create|update|delete|remove|send|publish|pause|enable|disable|set|upload|post|mutate|edit|launch)",
     re.I,
@@ -48,9 +49,14 @@ def describe_execution(tool_name: str, tool_input: dict) -> str | None:
     """Devolve uma descrição da ação se for de execução; senão None."""
     if tool_name == "Bash":
         cmd = str(tool_input.get("command", ""))
-        if EXECUTION_FLAGS.search(cmd) or INTEGRATION_SCRIPT.search(cmd):
+        # Scripts de integrations/ rodam em simulação por padrão; só enviam algo com --send.
+        if EXECUTION_FLAGS.search(cmd):
             return cmd
         return None
+    integration = c.mcp_integration(tool_name)
+    if integration is not None:
+        _, is_read = integration
+        return None if is_read else tool_name
     if tool_name.startswith("mcp__"):
         short = tool_name.split("__")[-1]
         if MCP_WRITE_VERBS.search(short):

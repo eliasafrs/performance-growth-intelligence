@@ -30,7 +30,7 @@ O processo que um gestor de tráfego sênior segue para planejar ou auditar Meta
 
 | Faz | Não faz (e quem faz) |
 |---|---|
-| Auditoria a partir de exportações | Implementar pixel e Conversions API → `tracking-implementation` (Fase 2) |
+| Auditoria a partir de exportações ou da leitura pelo conector `meta_ads` (ADR 0005) | Implementar pixel e Conversions API → `tracking-implementation` |
 | Objetivo, evento, estrutura, públicos, orçamento | Copy final → `performance-copywriting` (Fase 2) |
 | Briefings de criativo e plano de testes | Produção de criativos → `creative-strategy` (Fase 2) |
 | Regras de otimização e escala | Executar alterações nas contas → ninguém nesta fase |

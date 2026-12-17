@@ -1,0 +1,26 @@
+{
+  "adr": "docs/decisions/0005-integracoes-com-plataformas.md",
+  "observacao": "Conectores MCP liberados em modo leitura. Uma ferramenta só passa se o nome bater com um padrão de 'leitura'. Qualquer outra ferramenta desses servidores é tratada como ação de execução (approval-validator) e fica bloqueada enquanto execution_enabled for false. Nomes conferidos na documentação oficial em 2026-12-17; reconferir ao conectar (docs/integrations/guia-conexao.md).",
+  "servidores": {
+    "meta_ads": {
+      "plataforma": "Meta Ads (servidor MCP oficial, https://mcp.facebook.com/ads)",
+      "leitura": ["^ads_get_", "^ads_insights_", "^ads_catalog_get_"]
+    },
+    "google_ads": {
+      "plataforma": "Google Ads (servidor MCP oficial googleads/google-ads-mcp)",
+      "leitura": [
+        "^search$", "^search_search$", "^query_search$",
+        "^get_resource_metadata$", "^metadata_get_resource_metadata$",
+        "^list_accessible_customers$", "^customers_list_accessible_customers$"
+      ]
+    },
+    "google_analytics": {
+      "plataforma": "Google Analytics 4 (servidor MCP oficial googleanalytics/google-analytics-mcp)",
+      "leitura": [
+        "^get_account_summaries$", "^get_property_details$", "^list_google_ads_links$",
+        "^run_report$", "^run_funnel_report$", "^run_realtime_report$",
+        "^get_custom_dimensions_and_metrics$"
+      ]
+    }
+  }
+}

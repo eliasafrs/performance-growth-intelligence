@@ -4,6 +4,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.3.0] — 2026-12-17
+
+### Adicionado
+- ADR 0005: integração com Meta e Google em modo leitura pelos conectores MCP oficiais; substitui o item "sem APIs" do ADR 0004.
+- `.mcp.json` com os conectores `meta_ads` (Meta Ads MCP), `google_ads` (Google Ads MCP, namespaces de alteração desligados em `integrations/google-ads/tools_config.yaml`) e `google_analytics` (GA4 MCP).
+- `.claude/hooks/integrations-policy.json`: padrões de ferramentas de leitura por conector; o resto é tratado como execução (fail-closed).
+- `integrations/pgi_integrations.py`: valida a planilha de pedidos confirmados, gera resumo sem dados pessoais e prepara eventos da Conversions API do Meta (simulação; envio só com `--send`).
+- Modelo `templates/pedidos-confirmados.csv` e `.env.example` com credenciais por cliente.
+- Skill `tracking-implementation` (mensuração de ponta a ponta até o pedido confirmado).
+- Guias `docs/integrations/guia-conexao.md` e `docs/integrations/guia-medicao-site.md`.
+- Testes das integrações (`tests/test_integrations.py`).
+
+### Alterado
+- Hooks `pre-execution-check` e `approval-validator` passam a usar a política de integrações; scripts de `integrations/` só contam como execução com `--send` ou outra flag de execução.
+- `.claude/settings.json`: conectores habilitados, ferramentas de escrita conhecidas negadas por nome, `.mcp.json` e `tools_config.yaml` protegidos.
+- `growth-orchestrator`, `meta-ads-specialist` e `google-ads-specialist` recebem as ferramentas de leitura dos conectores.
+- Rules `security.md`, `approval-policy.md` e `client-isolation.md` atualizadas para o ADR 0005.
+
 ### Adicionado
 - Rodada 0 da homologação do piloto Entre Irmãos (`clients/entre-irmaos/history/2026-12-12-homologacao/`).
 - Rodada 1 da homologação, com as respostas do dono registradas como `DECLARADO` no perfil (`clients/entre-irmaos/history/2026-12-12-homologacao-rodada1/`).

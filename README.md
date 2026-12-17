@@ -6,7 +6,7 @@ Ecossistema de especialistas de IA para marketing de performance, aquisição de
 
 ## Estado atual
 
-**Fase 1 — Fundação** (versão em `VERSION`). O sistema trabalha só em modo de análise e preparação: não publica anúncios, não envia mensagens e não se conecta a APIs externas.
+**Fase 1 — Fundação** (versão em `VERSION`). O sistema trabalha em modo de análise e preparação: não publica anúncios, não envia mensagens e não altera nada nas contas. Desde o ADR 0005 lê Meta Ads, Google Ads e GA4 pelos conectores oficiais, só em modo leitura (`docs/integrations/guia-conexao.md`).
 
 Disponível nesta fase:
 

@@ -9,8 +9,11 @@ Vale para o orquestrador, todos os agentes e todas as Skills. O que está marcad
 - Integrações futuras usam variáveis de ambiente fora do repositório e permissões mínimas (somente leitura primeiro).
 
 ## Rede e integrações
-- Fase 1: nenhuma chamada a APIs de anúncios, mensagens ou CRM (Meta, Google Ads, GA4 Admin/Data, WhatsApp, HubSpot, RD Station, Pipedrive, Kommo). **[hook + permissões]**
+- Meta Ads, Google Ads e GA4 só pelos conectores MCP oficiais de `.mcp.json` (`meta_ads`, `google_ads`, `google_analytics`), e só com ferramentas de leitura listadas em `.claude/hooks/integrations-policy.json` (ADR 0005). Ferramenta fora da lista é tratada como execução e bloqueada. **[hook + permissões]**
+- Chamadas diretas às APIs (Bash, WebFetch) continuam proibidas, assim como qualquer conector de mensagens ou CRM (WhatsApp, HubSpot, RD Station, Pipedrive, Kommo). **[hook + permissões]**
 - Comandos de rede no Bash (curl, wget, ssh...) são bloqueados. **[hook]** Para consultar documentação oficial, usar WebFetch ou WebSearch.
+- `integrations/pgi_integrations.py` roda em simulação; com `--send` vira ação de execução. **[hook]**
+- Credenciais das integrações: login OAuth dos conectores, `.env` local com prefixo do cliente ou variáveis de ambiente do Windows. Nunca em `.mcp.json`. `.mcp.json` e `integrations/google-ads/tools_config.yaml` só são alterados por pessoas. **[permissões]**
 
 ## Dados pessoais (LGPD, Lei 13.709/2018)
 - Dados de leads e clientes finais (nome, telefone, e-mail, endereço, conversas) só entram em `data/imports/` e `data/processed/`, que ficam fora do Git.
