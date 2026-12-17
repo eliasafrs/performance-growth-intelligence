@@ -8,6 +8,16 @@ Comandos:
       Lê data/imports/{cliente}/pedidos-confirmados.csv, valida e grava um resumo agregado
       (sem dados pessoais) em data/processed/{cliente}/pedidos-resumo.csv.
 
+  vendas-por-origem --cliente SLUG
+      Cruza os pedidos confirmados com os cliques do coletor de WhatsApp
+      (data/imports/{cliente}/cliques/*.csv, baixados do cPanel) pelo código de origem e grava
+      vendas, receita e cliques por origem em data/processed/{cliente}/vendas-por-origem.csv.
+
+  google-conversoes --cliente SLUG [--conversao NOME] [--desde AAAA-MM-DD]
+      Gera o arquivo de conversões offline do Google Ads (pedidos ligados a um gclid) em
+      data/processed/{cliente}/google-conversoes-offline.csv. Só gera o arquivo: o envio é feito
+      por uma pessoa no Google Ads, depois de aprovado.
+
   meta-conversoes  --cliente SLUG [--desde AAAA-MM-DD] [--test-event-code CODIGO] [--send]
       Monta eventos Purchase da Conversions API do Meta a partir dos pedidos confirmados.
       Sem --send: só simula e grava uma prévia (sem telefone, só contagens) em
@@ -54,6 +64,24 @@ COLUNAS = [
     "pedido_id", "data", "hora", "canal", "valor_total", "taxa_entrega",
     "origem_declarada", "bairro", "telefone", "consentimento_marketing", "status",
 ]
+# Colunas opcionais: planilhas antigas sem elas continuam válidas.
+COLUNAS_OPCIONAIS = ["codigo_origem"]
+
+# Coletor de cliques (integrations/coletor-whatsapp/wa.php): letra do código -> origem.
+CODIGO_RE = re.compile(r"\b([SIFNMGO])-([2-9A-HJ-NP-Z]{4})\b")
+ORIGEM_POR_LETRA = {
+    "S": "site", "I": "instagram_bio", "F": "facebook_pagina", "N": "google_perfil",
+    "M": "meta_ads", "G": "google_ads", "O": "outro_link",
+}
+ORIGEM_DO_COLETOR = {
+    "site": "site", "ig": "instagram_bio", "fb": "facebook_pagina", "gmb": "google_perfil",
+    "meta": "meta_ads", "google": "google_ads", "outro": "outro_link",
+}
+COLUNAS_CLIQUE = [
+    "codigo", "data_hora", "origem", "gclid", "gbraid", "wbraid", "fbc", "fbp",
+    "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+]
+JANELA_CLIQUE_PEDIDO = dt.timedelta(days=30)
 
 
 class ErroDeDados(Exception):
@@ -140,8 +168,8 @@ def ler_pedidos(caminho: Path) -> list[dict[str, Any]]:
             raise ErroDeDados(f"Colunas faltando no CSV: {', '.join(faltando)}.")
         pedidos, vistos = [], set()
         for n, bruto in enumerate(leitor, start=2):
-            r = {k: (bruto.get(k) or "").strip() for k in COLUNAS}
-            if not any(r.values()):
+            r = {k: (bruto.get(k) or "").strip() for k in COLUNAS + COLUNAS_OPCIONAIS}
+            if not any(r[k] for k in COLUNAS):
                 continue
             if not r["pedido_id"]:
                 raise ErroDeDados(f"Linha {n}: pedido_id vazio.")
@@ -177,8 +205,125 @@ def ler_pedidos(caminho: Path) -> list[dict[str, Any]]:
                 "telefone": r["telefone"],
                 "consentimento": r["consentimento_marketing"].lower() in ("sim", "s", "yes"),
                 "status": status,
+                "codigo_origem": extrair_codigo(r["codigo_origem"]),
             })
     return pedidos
+
+
+def extrair_codigo(texto: str) -> str | None:
+    """Acha o código do coletor (ex.: G-7K2M) no texto anotado, aceitando minúsculas e espaços."""
+    t = re.sub(r"\s+", "", (texto or "").upper()).replace("–", "-")
+    m = CODIGO_RE.search(t)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    m = re.fullmatch(r"([SIFNMGO])([2-9A-HJ-NP-Z]{4})", t)
+    return f"{m.group(1)}-{m.group(2)}" if m else None
+
+
+# ---------------------------------------------------------------------------
+# Cliques do coletor de WhatsApp e atribuição
+# ---------------------------------------------------------------------------
+def ler_cliques(pasta: Path) -> dict[str, dict[str, Any]]:
+    """Lê todos os cliques-*.csv baixados do cPanel. Retorna por código."""
+    cliques: dict[str, dict[str, Any]] = {}
+    if not pasta.is_dir():
+        return cliques
+    for arq in sorted(pasta.glob("*.csv")):
+        with arq.open(encoding="utf-8-sig", newline="") as fh:
+            leitor = csv.DictReader(fh, delimiter=";")
+            faltando = [c for c in ("codigo", "data_hora", "origem") if c not in (leitor.fieldnames or [])]
+            if faltando:
+                raise ErroDeDados(f"{arq.name}: colunas faltando ({', '.join(faltando)}).")
+            for n, bruto in enumerate(leitor, start=2):
+                c = {k: (bruto.get(k) or "").strip() for k in COLUNAS_CLIQUE}
+                codigo = extrair_codigo(c["codigo"])
+                if not codigo:
+                    continue
+                try:
+                    momento = dt.datetime.strptime(c["data_hora"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=BRT)
+                except ValueError as exc:
+                    raise ErroDeDados(f"{arq.name}, linha {n}: data_hora deve ser AAAA-MM-DD HH:MM:SS.") from exc
+                c["codigo"], c["momento"] = codigo, momento
+                c["origem_atribuida"] = ORIGEM_DO_COLETOR.get(c["origem"].lower(), "outro_link")
+                cliques[codigo] = c
+    return cliques
+
+
+def atribuir(pedido: dict[str, Any], cliques: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Origem de um pedido. Código casado com clique = RASTREADO; senão, o que o cliente disse = DECLARADO."""
+    codigo = pedido.get("codigo_origem")
+    if codigo:
+        clique = cliques.get(codigo)
+        if clique and clique["momento"] <= pedido["momento"] + dt.timedelta(minutes=5) \
+                and pedido["momento"] - clique["momento"] <= JANELA_CLIQUE_PEDIDO:
+            return {"origem_atribuida": clique["origem_atribuida"], "classificacao": "RASTREADO",
+                    "evidencia": "clique", "clique": clique}
+        if not clique:
+            # Código veio de um link nosso, mas o clique não está nos arquivos baixados.
+            return {"origem_atribuida": ORIGEM_POR_LETRA[codigo[0]], "classificacao": "RASTREADO",
+                    "evidencia": "prefixo_do_codigo", "clique": None}
+        # Clique fora da janela ou depois do pedido: código reaproveitado; não confiar.
+    return {"origem_atribuida": f"declarado_{pedido['origem_declarada']}", "classificacao": "DECLARADO",
+            "evidencia": "resposta_do_cliente", "clique": None}
+
+
+def vendas_por_origem(pedidos: Iterable[dict[str, Any]], cliques: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Agrega por mês e origem atribuída. Sem dados pessoais nem identificadores de clique."""
+    grupos: dict[tuple, dict[str, Any]] = defaultdict(lambda: {"pedidos": 0, "receita": Decimal("0"), "cliques": 0})
+    for p in pedidos:
+        if p["status"] != "confirmado":
+            continue
+        a = atribuir(p, cliques)
+        chave = (p["data"].strftime("%Y-%m"), a["origem_atribuida"], a["classificacao"])
+        grupos[chave]["pedidos"] += 1
+        grupos[chave]["receita"] += p["valor_total"]
+    for c in cliques.values():
+        chave = (c["momento"].strftime("%Y-%m"), c["origem_atribuida"], "RASTREADO")
+        grupos[chave]["cliques"] += 1
+    linhas = []
+    for (mes, origem, classe), v in sorted(grupos.items()):
+        conv = f"{v['pedidos'] / v['cliques'] * 100:.1f}" if v["cliques"] else ""
+        ticket = (v["receita"] / v["pedidos"]).quantize(Decimal("0.01")) if v["pedidos"] else Decimal("0")
+        linhas.append({
+            "mes": mes, "origem_atribuida": origem, "classificacao": classe,
+            "cliques_whatsapp": v["cliques"], "pedidos": v["pedidos"], "receita": f"{v['receita']:.2f}",
+            "ticket_medio": f"{ticket:.2f}", "pedidos_por_100_cliques": conv,
+        })
+    return linhas
+
+
+def montar_conversoes_google(pedidos: Iterable[dict[str, Any]], cliques: dict[str, dict[str, Any]],
+                             conversao: str, desde: dt.date | None = None) -> tuple[list[dict[str, str]], dict[str, int]]:
+    """Linhas no formato de importação de conversões offline por clique (gclid)."""
+    linhas, contagem = [], defaultdict(int)
+    for p in pedidos:
+        if p["status"] != "confirmado":
+            contagem["cancelados"] += 1
+            continue
+        if desde and p["data"] < desde:
+            contagem["fora_do_periodo"] += 1
+            continue
+        a = atribuir(p, cliques)
+        clique = a["clique"]
+        if not clique or not clique.get("gclid"):
+            if clique and (clique.get("gbraid") or clique.get("wbraid")):
+                contagem["so_gbraid_wbraid"] += 1
+            else:
+                contagem["sem_gclid"] += 1
+            continue
+        if not p["consentimento"]:
+            contagem["sem_consentimento"] += 1
+            continue
+        linhas.append({
+            "Google Click ID": clique["gclid"],
+            "Conversion Name": conversao,
+            "Conversion Time": p["momento"].strftime("%Y-%m-%d %H:%M:%S"),
+            "Conversion Value": f"{p['valor_total']:.2f}",
+            "Conversion Currency": "BRL",
+            "Order ID": p["pedido_id"],
+        })
+        contagem["prontos"] += 1
+    return linhas, dict(contagem)
 
 
 def resumir(pedidos: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -209,7 +354,8 @@ JANELA_META = dt.timedelta(days=7)  # event_time até 7 dias antes do envio (doc
 
 
 def montar_eventos_meta(pedidos: Iterable[dict[str, Any]], slug: str, desde: dt.date | None = None,
-                        agora: dt.datetime | None = None) -> tuple[list[dict[str, Any]], dict[str, int]]:
+                        agora: dt.datetime | None = None,
+                        cliques: dict[str, dict[str, Any]] | None = None) -> tuple[list[dict[str, Any]], dict[str, int]]:
     agora = agora or dt.datetime.now(dt.timezone.utc)
     eventos, contagem = [], defaultdict(int)
     for p in pedidos:
@@ -232,13 +378,20 @@ def montar_eventos_meta(pedidos: Iterable[dict[str, Any]], slug: str, desde: dt.
         if not tel:
             contagem["sem_telefone_valido"] += 1
             continue
+        user_data: dict[str, Any] = {"ph": [sha256(tel)], "country": [sha256("br")]}
+        clique = atribuir(p, cliques)["clique"] if cliques else None
+        if clique and clique.get("fbc"):
+            user_data["fbc"] = clique["fbc"]  # a Meta pede fbc e fbp sem hash
+            contagem["com_fbc"] += 1
+        if clique and clique.get("fbp"):
+            user_data["fbp"] = clique["fbp"]
         eventos.append({
             "event_name": "Purchase",
             "event_time": int(p["momento"].timestamp()),
             "event_id": f"{slug}-{p['pedido_id']}",
             # A documentação de eventos offline pede physical_store para todo evento offline.
             "action_source": "physical_store",
-            "user_data": {"ph": [sha256(tel)], "country": [sha256("br")]},
+            "user_data": user_data,
             "custom_data": {
                 "currency": "BRL",
                 "value": float(p["valor_total"]),
@@ -297,11 +450,56 @@ def cmd_pedidos_resumo(args: argparse.Namespace) -> int:
     return 0
 
 
+def pasta_cliques(slug: str) -> Path:
+    return ROOT / "data" / "imports" / slug / "cliques"
+
+
+def cmd_vendas_por_origem(args: argparse.Namespace) -> int:
+    slug = validar_slug(args.cliente)
+    entrada, saida = caminhos(slug)
+    cliques = ler_cliques(pasta_cliques(slug))
+    linhas = vendas_por_origem(ler_pedidos(entrada), cliques)
+    saida.mkdir(parents=True, exist_ok=True)
+    destino = saida / "vendas-por-origem.csv"
+    with destino.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["mes", "origem_atribuida", "classificacao", "cliques_whatsapp",
+                                           "pedidos", "receita", "ticket_medio", "pedidos_por_100_cliques"])
+        w.writeheader()
+        w.writerows(linhas)
+    rastreados = sum(x["pedidos"] for x in linhas if x["classificacao"] == "RASTREADO")
+    total = sum(x["pedidos"] for x in linhas)
+    print(f"{total} pedidos confirmados ({rastreados} com origem RASTREADA), {len(cliques)} cliques lidos. "
+          f"Arquivo: {destino.relative_to(ROOT)}")
+    return 0
+
+
+def cmd_google_conversoes(args: argparse.Namespace) -> int:
+    slug = validar_slug(args.cliente)
+    entrada, saida = caminhos(slug)
+    desde = dt.date.fromisoformat(args.desde) if args.desde else None
+    linhas, contagem = montar_conversoes_google(ler_pedidos(entrada), ler_cliques(pasta_cliques(slug)),
+                                                args.conversao, desde)
+    saida.mkdir(parents=True, exist_ok=True)
+    destino = saida / "google-conversoes-offline.csv"
+    campos = ["Google Click ID", "Conversion Name", "Conversion Time", "Conversion Value",
+              "Conversion Currency", "Order ID"]
+    with destino.open("w", encoding="utf-8", newline="") as fh:
+        fh.write("Parameters:TimeZone=America/Sao_Paulo\n")
+        w = csv.DictWriter(fh, fieldnames=campos)
+        w.writeheader()
+        w.writerows(linhas)
+    print(json.dumps({"contagem": contagem}, ensure_ascii=False))
+    print(f"Arquivo gerado (nada foi enviado): {destino.relative_to(ROOT)}. "
+          "O envio ao Google Ads é feito por uma pessoa, depois de aprovado.")
+    return 0
+
+
 def cmd_meta_conversoes(args: argparse.Namespace) -> int:
     slug = validar_slug(args.cliente)
     entrada, saida = caminhos(slug)
     desde = dt.date.fromisoformat(args.desde) if args.desde else None
-    eventos, contagem = montar_eventos_meta(ler_pedidos(entrada), slug, desde)
+    eventos, contagem = montar_eventos_meta(ler_pedidos(entrada), slug, desde,
+                                            cliques=ler_cliques(pasta_cliques(slug)))
     saida.mkdir(parents=True, exist_ok=True)
     previa = {
         "cliente": slug,
@@ -340,6 +538,14 @@ def main(argv: list[str] | None = None) -> int:
     p1 = sub.add_parser("pedidos-resumo", help="Valida e resume os pedidos confirmados.")
     p1.add_argument("--cliente", required=True)
     p1.set_defaults(func=cmd_pedidos_resumo)
+    p3 = sub.add_parser("vendas-por-origem", help="Cruza pedidos e cliques do coletor de WhatsApp.")
+    p3.add_argument("--cliente", required=True)
+    p3.set_defaults(func=cmd_vendas_por_origem)
+    p4 = sub.add_parser("google-conversoes", help="Gera o arquivo de conversões offline do Google Ads (não envia).")
+    p4.add_argument("--cliente", required=True)
+    p4.add_argument("--conversao", default="Pedido confirmado", help="Nome exato da ação de conversão no Google Ads.")
+    p4.add_argument("--desde", help="Só pedidos a partir desta data (AAAA-MM-DD).")
+    p4.set_defaults(func=cmd_google_conversoes)
     p2 = sub.add_parser("meta-conversoes", help="Prepara (ou envia, com --send) pedidos à Conversions API.")
     p2.add_argument("--cliente", required=True)
     p2.add_argument("--desde", help="Só pedidos a partir desta data (AAAA-MM-DD).")

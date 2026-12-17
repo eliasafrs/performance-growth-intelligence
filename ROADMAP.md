@@ -58,6 +58,6 @@ Conhecimento: `knowledge/sales/`, `knowledge/crm/`, `knowledge/finance/`.
 
 ## Fase 6 — Expansão
 
-- `integrations/` para WhatsApp e CRM, sempre em modo leitura primeiro (Meta, Google Ads e GA4 foram antecipados pelo ADR 0005).
+- `integrations/` para WhatsApp e CRM, sempre em modo leitura primeiro (Meta, Google Ads e GA4 foram antecipados pelo ADR 0005; CRM leve com código de origem no ADR 0006; etapa 2 com Chatwoot e Cloud API depende de novo ADR).
 - Novos nichos, automações e dashboards.
 - `knowledge/benchmarks/` apenas com fontes documentadas.
