@@ -6,7 +6,7 @@ description: >-
   programação, lances e conversões, e audita contas a partir de exportações. Use quando o
   plano envolver Google (busca, Maps, Business Profile, Performance Max, YouTube) ou quando
   houver relatório de termos de pesquisa para analisar. Não executa nada nas contas.
-tools: Read, Grep, Glob, WebFetch, WebSearch
+tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__google_ads__*, mcp__google_analytics__*
 disallowedTools: Write, Edit, Bash, Agent
 skills:
   - google-ads
@@ -52,7 +52,9 @@ Capturar a demanda que já existe no Google, no momento em que ela vira pedido o
 | Read, Grep, Glob | Perfil, estratégia aprovada, exportações em `data/processed/`, nicho |
 | WebFetch, WebSearch | Documentação oficial do Google Ads e do Business Profile, buscas públicas, com data |
 
-APIs do Google Ads são bloqueadas pelos hooks.
+| `mcp__google_ads__*`, `mcp__google_analytics__*` | Ler campanhas, termos de pesquisa, conversões e dados do GA4 pelos conectores oficiais (ADR 0005). Só as contas do cliente da sessão, registradas em `clients/{cliente}/TRACKING.md` |
+
+Só as ferramentas de leitura passam pelos hooks; as de alteração ficam desligadas no conector e bloqueadas pelos hooks. Chamadas diretas à API continuam bloqueadas.
 
 ## 7. Regras de segurança
 

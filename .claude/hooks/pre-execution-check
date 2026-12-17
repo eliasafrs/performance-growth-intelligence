@@ -2,7 +2,8 @@
 """PreToolUse — prevenção de execução indevida (Fase 1).
 
 Bloqueia:
-1. Chamadas a APIs que executam ações reais (anúncios, mensagens, CRM), por Bash, WebFetch ou MCP.
+1. Chamadas diretas a APIs de anúncios, mensagens e CRM por Bash ou WebFetch, e conectores MCP
+   dessas plataformas que não estejam em integrations-policy.json (ADR 0005).
 2. Comandos de rede no Bash (curl, wget, ssh...).
 3. Leitura ou edição de arquivos de credenciais.
 4. Gravação de padrões de credenciais em qualquer arquivo.
@@ -33,13 +34,18 @@ def check_api_domains(tool_name: str, texts: list[str]) -> None:
 
 
 def check_mcp(tool_name: str) -> None:
+    # Conectores oficiais listados em integrations-policy.json (ADR 0005) passam daqui;
+    # o approval-validator decide se a ferramenta é leitura (liberada) ou escrita (bloqueada).
+    if c.mcp_integration(tool_name) is not None:
+        return
     name = tool_name.lower()
     risky = ("meta", "facebook", "instagram", "google_ads", "googleads", "google-ads",
              "whatsapp", "hubspot", "pipedrive", "rdstation", "rd_station", "kommo")
     if tool_name.startswith("mcp__") and any(r in name for r in risky):
         c.deny(
-            f"Ferramenta {tool_name} bloqueada. Integrações com plataformas de anúncios, "
-            "mensagens e CRM só a partir da Fase 6, com aprovação explícita."
+            f"Ferramenta {tool_name} bloqueada. Só os conectores oficiais listados em "
+            ".claude/hooks/integrations-policy.json podem ser usados (ADR 0005); mensagens e CRM "
+            "continuam fora."
         )
 
 
