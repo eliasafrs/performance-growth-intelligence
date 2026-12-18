@@ -1,6 +1,6 @@
 # ADR 0006 — CRM leve do PGI com WhatsApp e rastreio de vendas por origem
 
-- **Status:** proposto (aguarda escolha do Eliasaf) · **Data:** 2026-12-17
+- **Status:** aceito (etapa 1) · **Data:** 2026-12-17 · **Decidido por:** Eliasaf, 2026-12-18
 - **Complementa:** item 7 ("CRM: em aberto") do [ADR 0004](0004-definicoes-da-v1.md) e o item "Conversões offline do Google Ads" deixado fora do [ADR 0005](0005-integracoes-com-plataformas.md).
 
 ## Contexto

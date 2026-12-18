@@ -8,7 +8,7 @@
 | Conversões Google Ads | PENDENTE | — | Já há R$ 150/mês no Google (DECLARADO, dono via Eliasaf, 2026-12-12) |
 | GA4: eventos-chave | PENDENTE | — | |
 | Registro de pedidos com valor (caixa/PDV) | Provavelmente não existe: o dono não tem ticket médio ("ainda não tenho pois a hamburgueria é recente") | HIPÓTESE | Leitura da resposta 3 (dono, via Eliasaf, 2026-12-12) |
-| Ligação lead → venda | PROPOSTO | — | Código de origem nos links de WhatsApp + coletor no cPanel + `vendas-por-origem` (ADR 0006, aguarda escolha do Eliasaf em 2026-12-17) |
+| Ligação lead → venda | PROPOSTO | — | Código de origem nos links de WhatsApp + coletor no cPanel + `vendas-por-origem` (ADR 0006, etapa 1 escolhida pelo Eliasaf em 2026-12-18; falta instalar) |
 | Origem declarada pelo cliente ("como nos conheceu") | PENDENTE | — | |
 | Consentimento de cookies | PENDENTE | — | |
 | Contagem por canal | Só aproximada: balcão "a maior parte", WhatsApp "uns 30" (provavelmente por mês, `HIPÓTESE`), iFood no 1º mês | DECLARADO | Resposta 2 (dono, via Eliasaf, 2026-12-12) |

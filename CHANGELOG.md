@@ -7,7 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ## [0.4.0] — 2026-12-17
 
 ### Adicionado
-- ADR 0006 (proposto): CRM leve com WhatsApp e rastreio de vendas por origem, sem CRM contratado na etapa 1.
+- ADR 0006 (aceito em 2026-12-18 para a etapa 1): CRM leve com WhatsApp e rastreio de vendas por origem, sem CRM contratado na etapa 1.
 - `integrations/coletor-whatsapp/wa.php`: coletor de cliques para o cPanel; gera código de origem, grava gclid/fbc/UTMs fora da pasta pública e abre o WhatsApp com mensagem pronta.
 - Comandos `vendas-por-origem` (pedido x clique, `RASTREADO`/`DECLARADO`) e `google-conversoes` (arquivo de conversões offline do Google Ads, sem envio).
 - Guia `docs/integrations/guia-crm-whatsapp.md`.

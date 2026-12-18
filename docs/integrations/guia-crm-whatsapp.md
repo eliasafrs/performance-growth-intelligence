@@ -1,6 +1,6 @@
 # Guia do CRM leve com WhatsApp (etapa 1)
 
-> ADR 0006 (proposto) · Conferido em 2026-12-17 · Caso de referência: Entre Irmãos (site Lovable no cPanel, pedidos pelo WhatsApp Business no celular).
+> ADR 0006 (aceito, etapa 1) · Conferido em 2026-12-17 · Caso de referência: Entre Irmãos (site Lovable no cPanel, pedidos pelo WhatsApp Business no celular).
 
 Objetivo: saber **quantos pedidos pagos e quanto de receita** vieram de anúncio do Google, anúncio do Meta, Instagram orgânico, Google Maps e indicação. Nada muda no jeito de atender, só três hábitos: links com código, etiquetas e uma linha na planilha por pedido.
 
