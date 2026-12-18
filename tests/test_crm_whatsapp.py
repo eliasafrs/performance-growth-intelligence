@@ -50,6 +50,21 @@ class CodigoTest(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class PlanilhaGoogleTest(unittest.TestCase):
+    def test_data_e_hora_do_google_planilhas(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            arq = tmp / "p.csv"
+            arq.write_text(CAB.replace(";", ",") +
+                           'P1,20/12/2026,9:15:00,whatsapp,"45,90","7,00",google,Itaim,,nao,confirmado,G-7K2M\n', encoding="utf-8")
+            p = pgi.ler_pedidos(arq)[0]
+            self.assertEqual(p["data"], dt.date(2026, 12, 20))
+            self.assertEqual((p["momento"].hour, p["momento"].minute), (9, 15))
+            self.assertEqual(str(p["valor_total"]), "45.90")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class AtribuicaoTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

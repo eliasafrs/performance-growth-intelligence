@@ -14,7 +14,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Testes `tests/test_crm_whatsapp.py`, incluindo o coletor PHP em servidor local.
 
 ### Alterado
-- `pedidos-confirmados.csv` aceita a coluna opcional `codigo_origem`; planilhas antigas continuam válidas.
+- `pedidos-confirmados.csv` aceita a coluna opcional `codigo_origem`, datas DD/MM/AAAA e horas HH:MM:SS (exportação do Google Planilhas); planilhas antigas continuam válidas.
 - `meta-conversoes` acrescenta `fbc`/`fbp` ao Purchase quando o pedido casa com um clique.
 
 ## [0.3.0] — 2026-12-17

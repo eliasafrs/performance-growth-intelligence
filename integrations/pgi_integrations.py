@@ -176,11 +176,10 @@ def ler_pedidos(caminho: Path) -> list[dict[str, Any]]:
             if r["pedido_id"] in vistos:
                 raise ErroDeDados(f"Linha {n}: pedido_id repetido ({r['pedido_id']}).")
             vistos.add(r["pedido_id"])
-            try:
-                data = dt.date.fromisoformat(r["data"])
-            except ValueError as exc:
-                raise ErroDeDados(f"Linha {n}: data deve ser AAAA-MM-DD.") from exc
-            hora = r["hora"] or "12:00"
+            data = ler_data(r["data"])
+            if data is None:
+                raise ErroDeDados(f"Linha {n}: data deve ser AAAA-MM-DD ou DD/MM/AAAA.")
+            hora = re.sub(r"^(\d{1,2}:\d{2}):\d{2}$", r"\1", r["hora"] or "12:00")  # aceita HH:MM:SS
             if not re.match(r"^\d{1,2}:\d{2}$", hora):
                 raise ErroDeDados(f"Linha {n}: hora deve ser HH:MM.")
             canal = r["canal"].lower()
@@ -208,6 +207,17 @@ def ler_pedidos(caminho: Path) -> list[dict[str, Any]]:
                 "codigo_origem": extrair_codigo(r["codigo_origem"]),
             })
     return pedidos
+
+
+def ler_data(texto: str) -> dt.date | None:
+    """Aceita AAAA-MM-DD e DD/MM/AAAA (formato do Google Planilhas em português)."""
+    t = (texto or "").strip()
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return dt.datetime.strptime(t, fmt).date()
+        except ValueError:
+            continue
+    return None
 
 
 def extrair_codigo(texto: str) -> str | None:
