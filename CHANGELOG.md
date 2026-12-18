@@ -4,6 +4,19 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.5.0] — 2026-12-18
+
+### Adicionado
+- ADR 0007: etapa 2 do CRM com Chatwoot autohospedado (Oracle Cloud grátis) e WhatsApp oficial em coexistência.
+- `infra/chatwoot/`: Docker Compose com versão fixa, Caddy (HTTPS), `instalar.sh` e `backup.sh`.
+- Comando `chatwoot-pedidos` (somente leitura): conversas com etiqueta `pago` viram `pedidos-chatwoot.csv`, com código de origem e `ctwa_clid`.
+- `integrations/coletor-whatsapp/pgi-wa.js`: desvia os links de WhatsApp do site para o coletor sem alterar o código do Lovable.
+- Guia `docs/integrations/guia-chatwoot-oracle.md`.
+
+### Alterado
+- `meta-conversoes` usa `action_source` `business_messaging` com `ctwa_clid` e WABA quando o pedido veio de anúncio Click-to-WhatsApp.
+- Comandos de pedidos leem a planilha e o arquivo do Chatwoot juntos.
+
 ## [0.4.0] — 2026-12-17
 
 ### Adicionado

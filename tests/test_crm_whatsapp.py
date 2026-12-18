@@ -222,3 +222,67 @@ class ColetorPhpTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChatwootTest(unittest.TestCase):
+    def falso_get(self, base, token, caminho, params=None):
+        self.chamadas.append((caminho, params))
+        if caminho.endswith("/conversations"):
+            if params["page"] > 1:
+                return {"data": {"payload": []}}
+            return {"data": {"payload": [
+                {"id": 11, "display_id": 7, "labels": ["pago"], "last_activity_at": 1797600000,
+                 "custom_attributes": {"valor_pedido": "45,90", "taxa_entrega": "7", "origem_declarada": "instagram",
+                                       "bairro": "Itaim", "consentimento_marketing": "sim"},
+                 "meta": {"sender": {"phone_number": "+5511987654321"}}},
+                {"id": 12, "display_id": 8, "labels": ["pago"], "last_activity_at": 1797600000,
+                 "custom_attributes": {"valor_pedido": "30,00", "consentimento_marketing": "nao"},
+                 "meta": {"sender": {"phone_number": "+5511987654322"}}},
+                {"id": 13, "display_id": 9, "labels": ["pago"], "custom_attributes": {}},  # sem valor: fora
+                {"id": 14, "display_id": 10, "labels": ["novo"], "custom_attributes": {"valor_pedido": "10"}},
+            ]}}
+        if "/conversations/11/" in caminho:
+            return {"payload": [
+                {"message_type": 0, "created_at": 1, "content": "Oi, quero pedir",
+                 "content_attributes": {"referral": {"ctwa_clid": "ARAkLkA8rmlFeiCktEJQ", "source_type": "ad"}}},
+                {"message_type": 1, "created_at": 2, "content": "Olá!"},
+            ]}
+        return {"payload": [{"message_type": 0, "created_at": 1, "content": "Olá! Quero fazer um pedido\n(cód. S-7K2M)"}]}
+
+    def test_exporta_pedidos_pagos(self):
+        self.chamadas = []
+        linhas = pgi.pedidos_do_chatwoot("https://cw.exemplo", "tok", "1", get=self.falso_get)
+        self.assertEqual([l["pedido_id"] for l in linhas], ["CW-7", "CW-8"])
+        a, b = linhas
+        self.assertEqual(a["ctwa_clid"], "ARAkLkA8rmlFeiCktEJQ")
+        self.assertEqual(a["telefone"], "+5511987654321")
+        self.assertEqual(b["telefone"], "")  # sem consentimento não exporta telefone
+        self.assertEqual(b["codigo_origem"], "S-7K2M")
+        self.assertEqual(b["origem_declarada"], "nao_perguntado")
+
+    def test_arquivo_do_chatwoot_vira_evento_business_messaging(self):
+        self.chamadas = []
+        linhas = pgi.pedidos_do_chatwoot("https://cw.exemplo", "tok", "1", get=self.falso_get)
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            arq = tmp / "pedidos-chatwoot.csv"
+            import csv
+            agora = dt.datetime.now(pgi.BRT) - dt.timedelta(hours=2)
+            for l in linhas:
+                l["data"], l["hora"] = agora.strftime("%Y-%m-%d"), agora.strftime("%H:%M")
+            with arq.open("w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=pgi.COLUNAS + pgi.COLUNAS_OPCIONAIS, delimiter=";")
+                w.writeheader(); w.writerows(linhas)
+            pedidos = pgi.ler_pedidos(arq)
+            eventos, contagem = pgi.montar_eventos_meta(pedidos, "entre-irmaos", waba_id="123456")
+            self.assertEqual(len(eventos), 1)  # só o com consentimento
+            e = eventos[0]
+            self.assertEqual(e["action_source"], "business_messaging")
+            self.assertEqual(e["messaging_channel"], "whatsapp")
+            self.assertEqual(e["user_data"]["ctwa_clid"], "ARAkLkA8rmlFeiCktEJQ")
+            self.assertEqual(e["user_data"]["whatsapp_business_account_id"], "123456")
+            self.assertEqual(contagem["com_ctwa_clid"], 1)
+            sem_waba, _ = pgi.montar_eventos_meta(pedidos, "entre-irmaos")
+            self.assertEqual(sem_waba[0]["action_source"], "physical_store")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)

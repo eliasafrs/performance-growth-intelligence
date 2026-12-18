@@ -7,6 +7,8 @@ Leitura de Meta, Google Ads e GA4 é feita pelos conectores (`.mcp.json`), não 
 |---|---|
 | `pgi_integrations.py` | Valida a planilha de pedidos confirmados, gera resumo sem dados pessoais e prepara (ou envia, com `--send`) eventos da Conversions API do Meta |
 | `coletor-whatsapp/wa.php` | Coletor de cliques para o cPanel do site: gera o código de origem, grava o clique fora da pasta pública e abre o WhatsApp (ADR 0006, `docs/integrations/guia-crm-whatsapp.md`) |
+| `coletor-whatsapp/pgi-wa.js` | Script do site que desvia os links de WhatsApp para o coletor |
+| `../infra/chatwoot/` | Instalação do Chatwoot (ADR 0007, `docs/integrations/guia-chatwoot-oracle.md`) |
 | `google-ads/tools_config.yaml` | Liga só os namespaces de leitura do conector do Google Ads |
 
 Python 3.9+, só biblioteca padrão. Nada para instalar.
@@ -44,6 +46,7 @@ python integrations/pgi_integrations.py google-conversoes --cliente entre-irmaos
 
 - `vendas-por-origem` cruza pedidos e cliques do coletor (`data/imports/{cliente}/cliques/*.csv`) e grava `vendas-por-origem.csv`: origem `RASTREADO` quando o código casa com um clique, `DECLARADO` quando só há a resposta do cliente.
 - `google-conversoes` só gera `google-conversoes-offline.csv` (pedidos com gclid e consentimento). O envio ao Google Ads é feito por uma pessoa, depois de aprovado.
+- `chatwoot-pedidos` lê no Chatwoot da loja (somente leitura) as conversas com etiqueta `pago` e grava `pedidos-chatwoot.csv`; os outros comandos leem esse arquivo junto com a planilha.
 - Com cliques baixados, `meta-conversoes` acrescenta `fbc`/`fbp` ao evento.
 
 ## Testes

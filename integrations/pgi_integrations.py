@@ -18,6 +18,11 @@ Comandos:
       data/processed/{cliente}/google-conversoes-offline.csv. Só gera o arquivo: o envio é feito
       por uma pessoa no Google Ads, depois de aprovado.
 
+  chatwoot-pedidos --cliente SLUG [--etiqueta pago]
+      Lê no Chatwoot do cliente (somente leitura) as conversas com a etiqueta de pedido pago e grava
+      data/imports/{cliente}/pedidos-chatwoot.csv no mesmo formato da planilha, com o código de origem
+      da 1ª mensagem e o ctwa_clid de anúncios Click-to-WhatsApp. Os outros comandos leem as duas fontes.
+
   meta-conversoes  --cliente SLUG [--desde AAAA-MM-DD] [--test-event-code CODIGO] [--send]
       Monta eventos Purchase da Conversions API do Meta a partir dos pedidos confirmados.
       Sem --send: só simula e grava uma prévia (sem telefone, só contagens) em
@@ -65,7 +70,7 @@ COLUNAS = [
     "origem_declarada", "bairro", "telefone", "consentimento_marketing", "status",
 ]
 # Colunas opcionais: planilhas antigas sem elas continuam válidas.
-COLUNAS_OPCIONAIS = ["codigo_origem"]
+COLUNAS_OPCIONAIS = ["codigo_origem", "ctwa_clid"]
 
 # Coletor de cliques (integrations/coletor-whatsapp/wa.php): letra do código -> origem.
 CODIGO_RE = re.compile(r"\b([SIFNMGO])-([2-9A-HJ-NP-Z]{4})\b")
@@ -112,7 +117,7 @@ def carregar_env(caminho: Path | None = None) -> dict[str, str]:
                 continue
             chave, valor = linha.split("=", 1)
             valores[chave.strip()] = valor.strip().strip("'\"")
-    valores.update({k: v for k, v in os.environ.items() if k.startswith("PGI_") or "_META_" in k})
+    valores.update({k: v for k, v in os.environ.items() if k.startswith("PGI_") or any(x in k for x in ("_META_", "_CHATWOOT_", "_WHATSAPP_"))})
     return valores
 
 
@@ -205,6 +210,7 @@ def ler_pedidos(caminho: Path) -> list[dict[str, Any]]:
                 "consentimento": r["consentimento_marketing"].lower() in ("sim", "s", "yes"),
                 "status": status,
                 "codigo_origem": extrair_codigo(r["codigo_origem"]),
+                "ctwa_clid": re.sub(r"[^A-Za-z0-9_\-]", "", r["ctwa_clid"])[:500] or None,
             })
     return pedidos
 
@@ -365,7 +371,8 @@ JANELA_META = dt.timedelta(days=7)  # event_time até 7 dias antes do envio (doc
 
 def montar_eventos_meta(pedidos: Iterable[dict[str, Any]], slug: str, desde: dt.date | None = None,
                         agora: dt.datetime | None = None,
-                        cliques: dict[str, dict[str, Any]] | None = None) -> tuple[list[dict[str, Any]], dict[str, int]]:
+                        cliques: dict[str, dict[str, Any]] | None = None,
+                        waba_id: str | None = None) -> tuple[list[dict[str, Any]], dict[str, int]]:
     agora = agora or dt.datetime.now(dt.timezone.utc)
     eventos, contagem = [], defaultdict(int)
     for p in pedidos:
@@ -395,7 +402,7 @@ def montar_eventos_meta(pedidos: Iterable[dict[str, Any]], slug: str, desde: dt.
             contagem["com_fbc"] += 1
         if clique and clique.get("fbp"):
             user_data["fbp"] = clique["fbp"]
-        eventos.append({
+        evento: dict[str, Any] = {
             "event_name": "Purchase",
             "event_time": int(p["momento"].timestamp()),
             "event_id": f"{slug}-{p['pedido_id']}",
@@ -408,7 +415,15 @@ def montar_eventos_meta(pedidos: Iterable[dict[str, Any]], slug: str, desde: dt.
                 "order_id": p["pedido_id"],
                 "delivery_category": "home_delivery" if p["canal"] in ("whatsapp", "ifood", "site", "telefone") else "in_store",
             },
-        })
+        }
+        if p.get("ctwa_clid") and waba_id:
+            # Conversions API for Business Messaging: venda ligada ao anúncio Click-to-WhatsApp.
+            evento["action_source"] = "business_messaging"
+            evento["messaging_channel"] = "whatsapp"
+            user_data["whatsapp_business_account_id"] = waba_id
+            user_data["ctwa_clid"] = p["ctwa_clid"]
+            contagem["com_ctwa_clid"] += 1
+        eventos.append(evento)
         contagem["prontos"] += 1
     return eventos, dict(contagem)
 
@@ -447,7 +462,7 @@ def caminhos(slug: str) -> tuple[Path, Path]:
 def cmd_pedidos_resumo(args: argparse.Namespace) -> int:
     slug = validar_slug(args.cliente)
     entrada, saida = caminhos(slug)
-    linhas = resumir(ler_pedidos(entrada))
+    linhas = resumir(ler_pedidos_cliente(slug))
     saida.mkdir(parents=True, exist_ok=True)
     destino = saida / "pedidos-resumo.csv"
     with destino.open("w", encoding="utf-8", newline="") as fh:
@@ -460,6 +475,117 @@ def cmd_pedidos_resumo(args: argparse.Namespace) -> int:
     return 0
 
 
+def ler_pedidos_cliente(slug: str) -> list[dict[str, Any]]:
+    """Planilha da loja + pedidos exportados do Chatwoot (se houver). pedido_id não pode repetir."""
+    entrada, _ = caminhos(slug)
+    chatwoot = entrada.parent / "pedidos-chatwoot.csv"
+    pedidos = ler_pedidos(entrada) if entrada.exists() or not chatwoot.exists() else []
+    if chatwoot.exists():
+        ids = {p["pedido_id"] for p in pedidos}
+        for p in ler_pedidos(chatwoot):
+            if p["pedido_id"] in ids:
+                raise ErroDeDados(f"pedido_id {p['pedido_id']} está na planilha e no Chatwoot.")
+            pedidos.append(p)
+    return pedidos
+
+
+# ---------------------------------------------------------------------------
+# Chatwoot (somente leitura)
+# ---------------------------------------------------------------------------
+def chatwoot_get(base: str, token: str, caminho: str, params: dict[str, Any] | None = None) -> Any:
+    from urllib.parse import urlencode
+    url = base.rstrip("/") + caminho + ("?" + urlencode(params, doseq=True) if params else "")
+    req = urllib.request.Request(url, headers={"api_access_token": token, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise ErroDeDados(f"O Chatwoot recusou a leitura (HTTP {exc.code}).") from exc
+
+
+def _num_br(v: Any) -> str:
+    if v in (None, ""):
+        return ""
+    return str(v).replace("R$", "").strip()
+
+
+def pedidos_do_chatwoot(base: str, token: str, conta: str, etiqueta: str = "pago",
+                        get=chatwoot_get) -> list[dict[str, str]]:
+    """Conversas com a etiqueta de pedido pago -> linhas no formato de pedidos-confirmados.csv.
+
+    Atributos personalizados da conversa (criados no Chatwoot): valor_pedido, taxa_entrega,
+    origem_declarada, bairro, consentimento_marketing. O telefone vem do contato e só é exportado
+    com consentimento_marketing = sim.
+    """
+    linhas, pagina = [], 1
+    while True:
+        dados = get(base, token, f"/api/v1/accounts/{conta}/conversations",
+                    {"status": "all", "labels[]": [etiqueta], "page": pagina})
+        conversas = (dados.get("data") or {}).get("payload") or []
+        if not conversas:
+            break
+        for c in conversas:
+            if etiqueta not in (c.get("labels") or []):
+                continue
+            attrs = c.get("custom_attributes") or {}
+            valor = _num_br(attrs.get("valor_pedido"))
+            if not valor:
+                continue  # sem valor não é venda confirmada
+            msgs = get(base, token, f"/api/v1/accounts/{conta}/conversations/{c['id']}/messages").get("payload") or []
+            recebidas = sorted((m for m in msgs if m.get("message_type") == 0), key=lambda m: m.get("created_at") or 0)
+            primeira = recebidas[0] if recebidas else {}
+            referral = ((primeira.get("content_attributes") or {}).get("referral")) or {}
+            for m in recebidas:  # o referral pode vir só na mensagem que abriu a conversa
+                r = (m.get("content_attributes") or {}).get("referral")
+                if r:
+                    referral = r
+                    break
+            momento = dt.datetime.fromtimestamp(int(c.get("last_activity_at") or c.get("created_at") or 0), BRT)
+            consent = str(attrs.get("consentimento_marketing") or "").lower() in ("sim", "s", "true", "yes")
+            sender = ((c.get("meta") or {}).get("sender") or {})
+            origem = str(attrs.get("origem_declarada") or "nao_perguntado").lower()
+            linhas.append({
+                "pedido_id": f"CW-{c.get('display_id') or c['id']}",
+                "data": momento.strftime("%Y-%m-%d"), "hora": momento.strftime("%H:%M"),
+                "canal": "whatsapp", "valor_total": valor, "taxa_entrega": _num_br(attrs.get("taxa_entrega")),
+                "origem_declarada": origem if origem in ORIGENS else "outro",
+                "bairro": str(attrs.get("bairro") or "")[:80],
+                "telefone": (sender.get("phone_number") or "") if consent else "",
+                "consentimento_marketing": "sim" if consent else "nao",
+                "status": "confirmado",
+                "codigo_origem": extrair_codigo(primeira.get("content") or "") or "",
+                "ctwa_clid": str(referral.get("ctwa_clid") or ""),
+            })
+        pagina += 1
+        if pagina > 200:
+            break
+    return linhas
+
+
+def cmd_chatwoot_pedidos(args: argparse.Namespace) -> int:
+    slug = validar_slug(args.cliente)
+    env = carregar_env()
+    pre = prefixo_env(slug)
+    base, token, conta = (env.get(f"{pre}_CHATWOOT_URL", ""), env.get(f"{pre}_CHATWOOT_TOKEN", ""),
+                          env.get(f"{pre}_CHATWOOT_CONTA", ""))
+    if not (base and token and conta):
+        raise ErroDeDados(f"Faltam {pre}_CHATWOOT_URL, {pre}_CHATWOOT_TOKEN e/ou {pre}_CHATWOOT_CONTA no .env.")
+    if not base.startswith("https://"):
+        raise ErroDeDados("O endereço do Chatwoot precisa ser https://.")
+    linhas = pedidos_do_chatwoot(base, token, conta, args.etiqueta)
+    entrada, _ = caminhos(slug)
+    entrada.parent.mkdir(parents=True, exist_ok=True)
+    destino = entrada.parent / "pedidos-chatwoot.csv"
+    with destino.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLUNAS + COLUNAS_OPCIONAIS, delimiter=";")
+        w.writeheader()
+        w.writerows(linhas)
+    com_ad = sum(1 for l in linhas if l["ctwa_clid"])
+    print(f"{len(linhas)} pedidos pagos lidos do Chatwoot ({com_ad} vindos de anúncio Click-to-WhatsApp). "
+          f"Arquivo: {destino.relative_to(ROOT)}")
+    return 0
+
+
 def pasta_cliques(slug: str) -> Path:
     return ROOT / "data" / "imports" / slug / "cliques"
 
@@ -468,7 +594,7 @@ def cmd_vendas_por_origem(args: argparse.Namespace) -> int:
     slug = validar_slug(args.cliente)
     entrada, saida = caminhos(slug)
     cliques = ler_cliques(pasta_cliques(slug))
-    linhas = vendas_por_origem(ler_pedidos(entrada), cliques)
+    linhas = vendas_por_origem(ler_pedidos_cliente(slug), cliques)
     saida.mkdir(parents=True, exist_ok=True)
     destino = saida / "vendas-por-origem.csv"
     with destino.open("w", encoding="utf-8", newline="") as fh:
@@ -487,7 +613,7 @@ def cmd_google_conversoes(args: argparse.Namespace) -> int:
     slug = validar_slug(args.cliente)
     entrada, saida = caminhos(slug)
     desde = dt.date.fromisoformat(args.desde) if args.desde else None
-    linhas, contagem = montar_conversoes_google(ler_pedidos(entrada), ler_cliques(pasta_cliques(slug)),
+    linhas, contagem = montar_conversoes_google(ler_pedidos_cliente(slug), ler_cliques(pasta_cliques(slug)),
                                                 args.conversao, desde)
     saida.mkdir(parents=True, exist_ok=True)
     destino = saida / "google-conversoes-offline.csv"
@@ -508,8 +634,9 @@ def cmd_meta_conversoes(args: argparse.Namespace) -> int:
     slug = validar_slug(args.cliente)
     entrada, saida = caminhos(slug)
     desde = dt.date.fromisoformat(args.desde) if args.desde else None
-    eventos, contagem = montar_eventos_meta(ler_pedidos(entrada), slug, desde,
-                                            cliques=ler_cliques(pasta_cliques(slug)))
+    waba = carregar_env().get(f"{prefixo_env(slug)}_WHATSAPP_WABA_ID") or None
+    eventos, contagem = montar_eventos_meta(ler_pedidos_cliente(slug), slug, desde,
+                                            cliques=ler_cliques(pasta_cliques(slug)), waba_id=waba)
     saida.mkdir(parents=True, exist_ok=True)
     previa = {
         "cliente": slug,
@@ -556,6 +683,10 @@ def main(argv: list[str] | None = None) -> int:
     p4.add_argument("--conversao", default="Pedido confirmado", help="Nome exato da ação de conversão no Google Ads.")
     p4.add_argument("--desde", help="Só pedidos a partir desta data (AAAA-MM-DD).")
     p4.set_defaults(func=cmd_google_conversoes)
+    p5 = sub.add_parser("chatwoot-pedidos", help="Lê no Chatwoot as conversas com pedido pago (somente leitura).")
+    p5.add_argument("--cliente", required=True)
+    p5.add_argument("--etiqueta", default="pago", help="Etiqueta do Chatwoot que marca pedido pago.")
+    p5.set_defaults(func=cmd_chatwoot_pedidos)
     p2 = sub.add_parser("meta-conversoes", help="Prepara (ou envia, com --send) pedidos à Conversions API.")
     p2.add_argument("--cliente", required=True)
     p2.add_argument("--desde", help="Só pedidos a partir desta data (AAAA-MM-DD).")
