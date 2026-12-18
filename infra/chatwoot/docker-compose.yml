@@ -1,0 +1,66 @@
+# Chatwoot (CRM de atendimento) para um cliente do PGI. ADR 0007.
+# Baseado no docker-compose.production.yaml oficial do Chatwoot, com versão fixa e HTTPS pelo Caddy.
+# Imagem oficial tem amd64 e arm64 (Oracle Ampere A1). Uso: veja instalar.sh.
+x-base: &base
+  image: chatwoot/chatwoot:v4.21.0
+  env_file: .env
+  volumes:
+    - storage_data:/app/storage
+  restart: always
+
+services:
+  rails:
+    <<: *base
+    depends_on: [postgres, redis]
+    environment:
+      - NODE_ENV=production
+      - RAILS_ENV=production
+      - INSTALLATION_ENV=docker
+    entrypoint: docker/entrypoints/rails.sh
+    command: ['bundle', 'exec', 'rails', 's', '-p', '3000', '-b', '0.0.0.0']
+
+  sidekiq:
+    <<: *base
+    depends_on: [postgres, redis]
+    environment:
+      - NODE_ENV=production
+      - RAILS_ENV=production
+      - INSTALLATION_ENV=docker
+    command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=chatwoot
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    command: ["sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    env_file: .env
+    volumes:
+      - redis_data:/data
+
+  caddy:
+    image: caddy:2
+    restart: always
+    depends_on: [rails]
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      - DOMINIO=${DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+volumes:
+  storage_data:
+  postgres_data:
+  redis_data:
+  caddy_data:

@@ -4,6 +4,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.5.0] — 2026-12-18
+
+### Adicionado
+- ADR 0007: etapa 2 do CRM com Chatwoot autohospedado (Oracle Cloud grátis) e WhatsApp oficial em coexistência.
+- `infra/chatwoot/`: Docker Compose com versão fixa, Caddy (HTTPS), `instalar.sh` e `backup.sh`.
+- Comando `chatwoot-pedidos` (somente leitura): conversas com etiqueta `pago` viram `pedidos-chatwoot.csv`, com código de origem e `ctwa_clid`.
+- `integrations/coletor-whatsapp/pgi-wa.js`: desvia os links de WhatsApp do site para o coletor sem alterar o código do Lovable.
+- Guia `docs/integrations/guia-chatwoot-oracle.md`.
+
+### Alterado
+- `meta-conversoes` usa `action_source` `business_messaging` com `ctwa_clid` e WABA quando o pedido veio de anúncio Click-to-WhatsApp.
+- Comandos de pedidos leem a planilha e o arquivo do Chatwoot juntos.
+
+## [0.4.0] — 2026-12-17
+
+### Adicionado
+- ADR 0006 (aceito em 2026-12-18 para a etapa 1): CRM leve com WhatsApp e rastreio de vendas por origem, sem CRM contratado na etapa 1.
+- `integrations/coletor-whatsapp/wa.php`: coletor de cliques para o cPanel; gera código de origem, grava gclid/fbc/UTMs fora da pasta pública e abre o WhatsApp com mensagem pronta.
+- Comandos `vendas-por-origem` (pedido x clique, `RASTREADO`/`DECLARADO`) e `google-conversoes` (arquivo de conversões offline do Google Ads, sem envio).
+- Guia `docs/integrations/guia-crm-whatsapp.md`.
+- Testes `tests/test_crm_whatsapp.py`, incluindo o coletor PHP em servidor local.
+
+### Alterado
+- `pedidos-confirmados.csv` aceita a coluna opcional `codigo_origem`, datas DD/MM/AAAA e horas HH:MM:SS (exportação do Google Planilhas); planilhas antigas continuam válidas.
+- `meta-conversoes` acrescenta `fbc`/`fbp` ao Purchase quando o pedido casa com um clique.
+
 ## [0.3.0] — 2026-12-17
 
 ### Adicionado

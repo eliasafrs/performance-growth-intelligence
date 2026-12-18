@@ -1,2 +1,2 @@
-pedido_id;data;hora;canal;valor_total;taxa_entrega;origem_declarada;bairro;telefone;consentimento_marketing;status
-P0001;2026-12-20;20:15;whatsapp;45,90;7,00;instagram;Itaim Paulista;;nao;confirmado
+pedido_id;data;hora;canal;valor_total;taxa_entrega;origem_declarada;bairro;telefone;consentimento_marketing;status;codigo_origem
+P0001;2026-12-20;20:15;whatsapp;45,90;7,00;instagram;Itaim Paulista;;nao;confirmado;I-7K2M
