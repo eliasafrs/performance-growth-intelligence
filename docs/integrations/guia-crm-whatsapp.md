@@ -25,6 +25,8 @@ Ao publicar uma versão nova do site pelo Lovable, suba só os arquivos do build
 | Anúncio do Meta que leva ao site | URL do site com `utm_source=instagram&utm_medium=paid&utm_campaign=NOME` (o botão repassa) |
 | Anúncio do Google | URL final do site; o gclid entra sozinho com a marcação automática ligada |
 
+**Atalho sem mexer no Lovable:** `integrations/coletor-whatsapp/pgi-wa.js` vai para a pasta do site e entra com `<script src="/pgi-wa.js" defer></script>` no `<head>` de cada `index.html`. Ele guarda gclid/fbclid/UTMs da primeira página e desvia todo link ou `window.open` para `wa.me/NUMERO` para o `wa.php`, levando o texto do carrinho em `msg`. Ao publicar de novo pelo Lovable, a linha do `<script>` some e precisa ser recolocada (ou use o prompt abaixo para deixar definitivo).
+
 Prompt para o Lovable (troque `SITE`):
 
 ```text
