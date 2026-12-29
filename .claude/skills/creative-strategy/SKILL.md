@@ -32,7 +32,7 @@ O processo que transforma a estratégia aprovada em peças que alguém consegue 
 |---|---|
 | Matriz de ângulos e conceitos | Definir oferta e posicionamento → `marketing-strategy` |
 | Ganchos, roteiros e lista de cenas | Texto final do anúncio e da página → `performance-copywriting` |
-| Briefing de gravação, design e UGC | Produzir ou publicar a peça → equipe do cliente |
+| Briefing de gravação, design e UGC | Montar o vídeo → `motion-video`; gravar e publicar → equipe do cliente |
 | Plano de teste de criativos | Estrutura de campanha e verba do teste → `meta-ads`, `google-ads` |
 | Leitura por criativo e fadiga | Causa de queda que não é criativa → `performance-analysis` |
 | Padrões a partir de anúncios públicos | Análise completa do concorrente → `competitor-research` |

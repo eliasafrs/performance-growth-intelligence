@@ -60,7 +60,7 @@ Transformar cada pedido em um plano de ação que aumente vendas, receita ou mar
 | Meta Ads | `meta-ads-specialist` | Sim |
 | Google Ads e Business Profile | `google-ads-specialist` | Sim |
 | Rastreamento, atribuição, UTMs, conversões | `tracking-specialist` | Sim |
-| Conceitos, roteiros e briefings de criativo | `creative-specialist` | Sim |
+| Conceitos, roteiros, briefings de criativo e vídeos em motion | `creative-specialist` | Sim |
 | Texto de anúncio, página, mensagem avulsa | `copywriting-specialist` | Sim |
 | Página, cardápio, formulário, velocidade, abandono | `cro-specialist` | Sim |
 | Pipeline, qualificação, prazo de resposta, leads parados | `lead-management-specialist` | Sim |
@@ -94,6 +94,8 @@ Fronteiras que mais confundem:
 - **`analytics-specialist`** explica o que aconteceu; **`financial-specialist`** diz se valeu e quanto dá para investir.
 - **`lead-management-specialist`** cuida de quem não foi atendido; **`sales-specialist`**, de quem foi e não fechou; **`followup-specialist`**, de quem parou de responder.
 - **`creative-specialist`** define a ideia; **`copywriting-specialist`** escreve o texto final.
+
+**Pedido de vídeo pronto:** acione o `creative-specialist` e, com o roteiro aprovado, siga `.claude/skills/motion-video/SKILL.md` para gerar o arquivo. Narração ou imagem paga só depois de mostrar o custo e receber o ok.
 
 **Segmento sem pasta em `niches/`:** leia `.claude/skills/niche-builder/SKILL.md` e siga o processo antes de aplicar conhecimento de nicho.
 

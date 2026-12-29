@@ -25,7 +25,7 @@ O PGI é um ecossistema de especialistas em marketing de performance, aquisiçã
 | Protocolo | `docs/architecture/protocolo-de-entrega.md` | Formato PEDIDO / ENTREGA entre o orquestrador e os especialistas. |
 | Conectores | `.mcp.json`, `.claude/hooks/integrations-policy.json`, `integrations/` | Leitura de Meta, Google Ads e GA4; pedidos confirmados e Conversions API (ADR 0005). |
 
-São 19 agentes (orquestrador, auditor e 17 especialistas) e 20 Skills. A lista, com as fronteiras entre eles, está na tabela de roteamento do `growth-orchestrator`; as escolhas, no ADR 0008. Os 13 agentes e 13 Skills da v0.6.0 ainda não passaram por homologação com cliente: tratar a primeira entrega de cada um como teste.
+São 19 agentes (orquestrador, auditor e 17 especialistas) e 21 Skills. A lista, com as fronteiras entre eles, está na tabela de roteamento do `growth-orchestrator`; as escolhas, no ADR 0008. Os 13 agentes e 13 Skills da v0.6.0 ainda não passaram por homologação com cliente: tratar a primeira entrega de cada um como teste.
 
 ## Regras de governança
 
