@@ -29,9 +29,9 @@ O processo para impedir que oportunidades sejam esquecidas sem virar spam. Cada 
 
 | Faz | Não faz (e quem faz) |
 |---|---|
-| Mapa de situações e prioridade | Configurar CRM e automações → `crm-management` (Fase 3) |
+| Mapa de situações e prioridade | Configurar CRM e automações → `crm-management` |
 | Cadências e mensagens prontas | Criar ofertas e descontos → cliente aprova; estratégia → `marketing-strategy` |
-| Regras de consentimento e encerramento | Fechamento consultivo e objeções complexas → `sales-conversion` (Fase 3) |
+| Regras de consentimento e encerramento | Fechamento consultivo e objeções complexas → `sales-conversion` |
 | Métricas de recuperação | Enviar mensagens → ninguém nesta fase |
 
 ## 4. Conhecimentos obrigatórios
@@ -58,7 +58,7 @@ Base legal para comunicação promocional, minimização de dados, registro de c
 
 - Sem base legal para o contato: a situação fica fora da cadência e vira lacuna.
 - Para enviar ou agendar mensagens: só prepara rascunhos.
-- Para negociação complexa de alto valor → `sales-conversion` (Fase 3).
+- Para negociação complexa de alto valor → `sales-conversion`.
 
 ## 7. Dados de entrada necessários
 

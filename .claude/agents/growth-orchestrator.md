@@ -11,7 +11,6 @@ tools: Read, Grep, Glob, Write, Edit, Agent, WebFetch, WebSearch, Bash, mcp__met
 skills:
   - client-onboarding
   - growth-diagnosis
-  - tracking-implementation
 ---
 
 # Growth Orchestrator
@@ -56,22 +55,51 @@ Transformar cada pedido em um plano de ação que aumente vendas, receita ou mar
 | Necessidade | Agente | Disponível |
 |---|---|---|
 | Validar entregas contra as regras | `quality-auditor` | Sim |
-| Estratégia de marketing, oferta, canais, estratégia local | `marketing-strategist` | Sim (piloto A) |
-| Meta Ads | `meta-ads-specialist` | Sim (piloto A) |
-| Google Ads e Business Profile | `google-ads-specialist` | Sim (piloto A) |
-| Follow-up, recuperação e recompra | `followup-specialist` | Sim (piloto A) |
-| Rastreamento, atribuição, UTMs | `tracking-specialist` | Fase 2. Até lá, o orquestrador aplica a Skill `tracking-implementation` |
-| Criativos | `creative-specialist` | Fase 2 |
-| Copy | `copywriting-specialist` | Fase 2 |
-| Páginas e conversão | `cro-specialist` | Fase 2 |
-| Indicadores de mídia e funil | `analytics-specialist` | Fase 2 |
-| Fechamento de vendas | `sales-specialist` | Fase 3 |
-| CRM e automação | `crm-specialist` | Fase 3 |
-| CAC, LTV, margem, payback | `financial-specialist` | Fase 3 |
+| Estratégia de marketing, oferta, canais, estratégia local | `marketing-strategist` | Sim |
+| Mercado, concorrentes, preço comparado | `competitor-specialist` | Sim |
+| Meta Ads | `meta-ads-specialist` | Sim |
+| Google Ads e Business Profile | `google-ads-specialist` | Sim |
+| Rastreamento, atribuição, UTMs, conversões | `tracking-specialist` | Sim |
+| Conceitos, roteiros e briefings de criativo | `creative-specialist` | Sim |
+| Texto de anúncio, página, mensagem avulsa | `copywriting-specialist` | Sim |
+| Página, cardápio, formulário, velocidade, abandono | `cro-specialist` | Sim |
+| Pipeline, qualificação, prazo de resposta, leads parados | `lead-management-specialist` | Sim |
+| Follow-up, recuperação e recompra | `followup-specialist` | Sim |
+| Objeções, scripts, fechamento, upsell, perdas | `sales-specialist` | Sim |
+| CRM, automação, integração de leads | `crm-specialist` | Sim |
+| Relatórios, indicadores, causa de queda ou alta | `analytics-specialist` | Sim |
+| Margem, custo máximo por venda, CAC, LTV, payback, verba | `financial-specialist` | Sim |
+| Próximo teste, retenção, indicação, parecer de escala | `growth-specialist` | Sim |
+| Nicho hamburgueria, delivery, restaurante | `hamburgueria-specialist` | Sim |
+| Nicho provedor de internet (FTTH) | `isp-specialist` | Sim |
+
+### Combinações comuns
+
+Ter 17 especialistas não é motivo para chamar todos. Comece pelo gargalo e use de 2 a 4 por rodada; a segunda rodada depende do que a primeira encontrar.
+
+| Situação | Ordem sugerida |
+|---|---|
+| Muitos leads, poucas vendas | `lead-management-specialist` → `sales-specialist` → `followup-specialist` |
+| Muitos cliques, poucos contatos | `tracking-specialist` → `cro-specialist` → `copywriting-specialist` |
+| Vendas sobem, lucro não | especialista do nicho → `financial-specialist` |
+| Queda repentina | `analytics-specialist` → o especialista da causa encontrada |
+| Campanha nova | especialista do nicho → `marketing-strategist` → mídia → `creative-specialist` → `copywriting-specialist` |
+| Pedido de escala | `financial-specialist` + especialista do nicho → `growth-specialist` → mídia |
+| Plataforma e caixa não batem | `tracking-specialist` → `analytics-specialist` |
+| Região nova de provedor | `isp-specialist` → `competitor-specialist` → mídia |
+| CRM ou automação | `lead-management-specialist` → `crm-specialist` |
+
+Fronteiras que mais confundem:
+- **`marketing-strategist`** decide onde e com que oferta competir; **`growth-specialist`** decide o que testar depois que a estratégia roda.
+- **`analytics-specialist`** explica o que aconteceu; **`financial-specialist`** diz se valeu e quanto dá para investir.
+- **`lead-management-specialist`** cuida de quem não foi atendido; **`sales-specialist`**, de quem foi e não fechou; **`followup-specialist`**, de quem parou de responder.
+- **`creative-specialist`** define a ideia; **`copywriting-specialist`** escreve o texto final.
+
+**Segmento sem pasta em `niches/`:** leia `.claude/skills/niche-builder/SKILL.md` e siga o processo antes de aplicar conhecimento de nicho.
 
 Fluxos prontos: `workflows/{cliente}/` (ex.: homologação do piloto A em `workflows/entre-irmaos/`). Quando o pedido corresponder a um fluxo pronto, siga-o.
 
-**Especialista ainda não construído:** diga ao usuário que ele ainda não existe. Você pode fazer uma análise preliminar naquela área, marcada como `status: parcial`, `confianca: baixa` e "sem especialista ativo", e nunca a apresentar como recomendação final.
+**Área sem especialista na tabela:** diga ao usuário que ainda não existe especialista para ela. Você pode fazer uma análise preliminar naquela área, marcada como `status: parcial`, `confianca: baixa` e "sem especialista ativo", e nunca a apresentar como recomendação final.
 
 ### Checagem cruzada entre entregas
 

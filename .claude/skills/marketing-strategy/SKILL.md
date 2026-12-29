@@ -30,10 +30,10 @@ A ponte entre o diagnóstico e a execução. Responde a quatro perguntas antes d
 | Faz | Não faz (e quem faz) |
 |---|---|
 | Tese estratégica e posicionamento | Estrutura de campanha e segmentação fina → `meta-ads`, `google-ads` |
-| Avaliação da oferta (ticket, recorrência, margem) | Cálculo financeiro detalhado (LTV, payback) → `financial-analysis` (Fase 3) |
+| Avaliação da oferta (ticket, recorrência, margem) | Cálculo financeiro detalhado (LTV, payback) → `financial-analysis` |
 | Papel e prioridade de cada canal | Cadências e mensagens → `intelligent-followup` |
-| Estratégia local (área, horário, busca, mapas, prova social) | Pesquisa aprofundada de concorrentes → `competitor-research` (Fase 5) |
-| Metas por etapa e restrições | Implementação de rastreamento → `tracking-implementation` (Fase 2) |
+| Estratégia local (área, horário, busca, mapas, prova social) | Pesquisa aprofundada de concorrentes → `competitor-research` |
+| Metas por etapa e restrições | Implementação de rastreamento → `tracking-implementation` |
 
 ## 4. Conhecimentos obrigatórios
 

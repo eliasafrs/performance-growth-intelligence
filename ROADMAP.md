@@ -33,25 +33,28 @@ Cada fase termina com apresentação dos resultados, testes e aprovação antes 
 
 ## Fase 2 — Especialistas centrais
 
-Agentes: `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `tracking-specialist`, `creative-specialist`, `copywriting-specialist`, `cro-specialist`, `analytics-specialist`.
-Skills: `campaign-planning`, `meta-ads`, `google-ads`, `tracking-implementation`, `creative-strategy`, `performance-copywriting`, `landing-page-optimization`, `performance-analysis`, `campaign-audit`.
-Conhecimento: `knowledge/platforms/`, `knowledge/marketing/`, `knowledge/copywriting/`, `knowledge/psychology/`.
+- [x] Agentes `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist`, `tracking-specialist`, `creative-specialist`, `copywriting-specialist`, `cro-specialist`, `analytics-specialist`
+- [x] Skills `marketing-strategy`, `meta-ads`, `google-ads`, `tracking-implementation`, `creative-strategy`, `performance-copywriting`, `landing-page-optimization`, `performance-analysis`
+- `campaign-planning` e `campaign-audit` não viraram Skills: já estão cobertas por `marketing-strategy`, `meta-ads` e `google-ads` (ADR 0008)
+- [ ] Homologação dos novos especialistas com o piloto A
 
 ## Fase 3 — Inteligência comercial
 
-Agentes: `followup-specialist`, `sales-specialist`, `crm-specialist`, `financial-specialist`.
-Skills: `lead-qualification`, `intelligent-followup`, `sales-conversion`, `crm-management`, `financial-analysis`.
-Conhecimento: `knowledge/sales/`, `knowledge/crm/`, `knowledge/finance/`.
+- [x] Agentes `lead-management-specialist`, `followup-specialist`, `sales-specialist`, `crm-specialist`, `financial-specialist`
+- [x] Skills `lead-management` (antes prevista como `lead-qualification`), `intelligent-followup`, `sales-conversion`, `crm-management`, `financial-analysis`
+- [ ] Homologação com o piloto A
 
 ## Fase 4 — Especialização por nicho
 
-- Skill `niche-builder`.
-- `niches/hamburgueria/` e `niches/isp/` (inclui `geographic-strategy.md`).
-- Clientes piloto: `clients/entre-irmaos/` e `clients/isp-pilot/` (nome definitivo a confirmar).
+- [x] Skills `niche-builder`, `niche-hamburgueria`, `niche-isp`; agentes `hamburgueria-specialist`, `isp-specialist`
+- [x] `niches/hamburgueria/` e `niches/isp/` (inclui `geographic-strategy.md`)
+- [ ] Validação de `niches/isp/` com um operador do setor
+- [ ] Cliente piloto B (provedor), nome a confirmar
 
 ## Fase 5 — Operação e dados
 
-- Skills `growth-experiments`, `competitor-research`.
+- [x] Agentes `growth-specialist` e `competitor-specialist`; Skills `growth-experiments` e `competitor-research`
+- Pastas `knowledge/` por disciplina só quando uma Skill precisar de material longo.
 - `workflows/` (onboarding, strategy, campaign-launch, optimization, lead-recovery, reporting, approval).
 - `data/schemas/` para importação de exportações de mídia e CRM.
 - Testes de agentes e workflows, avaliações (`tests/evaluations/`).

@@ -96,13 +96,13 @@ Diferença entre conversão de plataforma e venda confirmada; janelas de atribui
 
 | Sintoma | Primeiro investigar | Especialistas |
 |---|---|---|
-| Poucos leads ou pedidos | Oferta, mídia, página, tracking | meta-ads, google-ads, cro, creative |
-| Muitos leads, poucas vendas | Qualidade do lead, tempo de resposta, cobertura/disponibilidade, qualificação, follow-up, fechamento. **Não propor mais verba.** | followup, sales, crm, nicho |
-| Vendas sobem, lucro não | Margem por produto/plano, taxas de apps, custo de entrega/instalação, CAC real | financial, analytics, nicho |
-| Plataforma não bate com vendas | Rastreamento, atribuição, deduplicação | tracking |
-| Queda repentina | Mudança na conta, fadiga criativa, sazonalidade, rastreamento quebrado, concorrência | analytics, creative, tracking |
-| Clientes não voltam | Pós-venda, recompra, retenção, churn | followup, nicho |
-| Pedido de escala | Capacidade operacional e financeira, saturação, cobertura | financial, nicho, mídia |
+| Poucos leads ou pedidos | Oferta, mídia, página, tracking | `meta-ads-specialist`, `google-ads-specialist`, `cro-specialist`, `creative-specialist` |
+| Muitos leads, poucas vendas | Qualidade do lead, tempo de resposta, cobertura/disponibilidade, qualificação, follow-up, fechamento. **Não propor mais verba.** | `lead-management-specialist`, `sales-specialist`, `followup-specialist`, `crm-specialist`, nicho |
+| Vendas sobem, lucro não | Margem por produto/plano, taxas de apps, custo de entrega/instalação, CAC real | `financial-specialist`, `analytics-specialist`, nicho |
+| Plataforma não bate com vendas | Rastreamento, atribuição, deduplicação | `tracking-specialist` |
+| Queda repentina | Mudança na conta, fadiga criativa, sazonalidade, rastreamento quebrado, concorrência | `analytics-specialist`, `tracking-specialist`, `creative-specialist` |
+| Clientes não voltam | Pós-venda, recompra, retenção, churn | `followup-specialist`, `growth-specialist`, nicho |
+| Pedido de escala | Capacidade operacional e financeira, saturação, cobertura | `financial-specialist`, nicho, `growth-specialist`, mídia |
 
 Regras de decisão:
 - Divergência de mensuração vem antes de qualquer conclusão de performance.
@@ -163,4 +163,4 @@ Bloco ENTREGA do protocolo, com estes artefatos:
 | Especificação PGI, itens 5 e 14 | Funis por nicho, metodologia, gargalos | `PROJETO-PGI.txt` | 2026-12-12 |
 | Padrões de marketing | Princípios de recomendação | `.claude/rules/marketing-standards.md` | 2026-12-12 |
 
-Referências de plataforma (janelas de atribuição, modelos de conversão) entram com os especialistas da Fase 2, verificadas na documentação oficial.
+Referências de plataforma (janelas de atribuição, modelos de conversão) ficam nas Skills dos especialistas, verificadas na documentação oficial.

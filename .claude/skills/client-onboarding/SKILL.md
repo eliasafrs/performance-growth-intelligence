@@ -30,9 +30,9 @@ Processo de entrada de todo cliente no PGI. Equivale à reunião de kickoff de u
 | Faz | Não faz (e quem faz) |
 |---|---|
 | Coletar e organizar informações do cliente | Diagnosticar o funil → `growth-diagnosis` |
-| Classificar a origem de cada dado | Auditar contas de anúncios → especialistas de mídia (Fase 2) |
-| Identificar lacunas e priorizar perguntas | Auditar rastreamento → `tracking-specialist` (Fase 2) |
-| Criar o diretório do cliente | Pesquisar concorrentes → `competitor-research` (Fase 5) |
+| Classificar a origem de cada dado | Auditar contas de anúncios → especialistas de mídia |
+| Identificar lacunas e priorizar perguntas | Auditar rastreamento → `tracking-specialist` |
+| Criar o diretório do cliente | Pesquisar concorrentes → `competitor-research` |
 
 ## 4. Conhecimentos obrigatórios
 

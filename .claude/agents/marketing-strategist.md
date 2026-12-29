@@ -43,7 +43,7 @@ Definir uma estratégia de aquisição e retenção que aumente pedidos ou contr
 
 - Pelo `growth-orchestrator`, depois do diagnóstico, para planejar aquisição, posicionamento, oferta ou estratégia local.
 - Quando especialistas de canal derem recomendações que não conversam entre si e for preciso um norte comum.
-- Etapas da metodologia: 2 (mercado e concorrência, enquanto não houver `competitor-research`), 3 (metas) e 4 (planejamento de aquisição).
+- Etapas da metodologia: 2 (mercado e concorrência, a partir da entrega do `competitor-specialist`), 3 (metas) e 4 (planejamento de aquisição).
 
 ## 6. Ferramentas permitidas
 

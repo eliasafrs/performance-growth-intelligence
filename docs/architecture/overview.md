@@ -36,13 +36,13 @@ PostToolUse: audit-logger                                  (registra em logs/aud
 | Papéis | `.claude/agents/` | Quem atua: identidade, limites, ferramentas. |
 | Processos | `.claude/skills/` | Como se faz: passo a passo, critérios, formato. |
 | Garantias | `.claude/settings.json` (permissões), `.claude/hooks/` | Aplicadas pelo Claude Code independentemente do modelo. |
-| Conhecimento | `niches/`, `knowledge/` (Fase 2+) | Referência por segmento e por disciplina, com fontes. |
+| Conhecimento | `niches/`, `knowledge/` (quando necessário) | Referência por segmento e por disciplina, com fontes. |
 | Dados de cliente | `clients/{cliente}/`, `data/` | Um diretório por cliente; dados pessoais fora do Git. |
 | Padrões | `templates/`, `docs/architecture/protocolo-de-entrega.md` | Formatos comuns entre agentes. |
 
 ## Agentes × Skills
 
-O agente define **quem** (perspectiva, limites, ferramentas). A Skill define **como** (processo reproduzível). Um agente lista no campo `skills` as Skills que usa; o Claude Code injeta o conteúdo delas no contexto do agente ao iniciar. Uma Skill pode servir a vários agentes (ex.: `performance-analysis` para `analytics-specialist` e `financial-specialist`).
+O agente define **quem** (perspectiva, limites, ferramentas). A Skill define **como** (processo reproduzível). Um agente lista no campo `skills` as Skills que usa; o Claude Code injeta o conteúdo delas no contexto do agente ao iniciar. Uma Skill pode servir a vários agentes (ex.: `growth-diagnosis`, que o orquestrador carrega e outros agentes citam).
 
 ## Fluxo de uma sessão
 

@@ -4,6 +4,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.6.0] — 2026-12-29
+
+### Adicionado
+- 13 agentes: `tracking-specialist`, `creative-specialist`, `copywriting-specialist`, `cro-specialist`, `competitor-specialist`, `lead-management-specialist`, `sales-specialist`, `crm-specialist`, `analytics-specialist`, `financial-specialist`, `growth-specialist`, `hamburgueria-specialist`, `isp-specialist`. Todos sem escrita, com entrega ao orquestrador.
+- 13 Skills: `creative-strategy`, `performance-copywriting`, `landing-page-optimization`, `competitor-research`, `lead-management`, `sales-conversion`, `crm-management`, `performance-analysis`, `financial-analysis`, `growth-experiments`, `niche-hamburgueria`, `niche-isp`, `niche-builder`.
+- Nicho `niches/isp/` (provedor FTTH) com estratégia geográfica, 12 situações de follow-up e regras da Anatel com fonte. Ainda não validado por operador do setor.
+- ADR 0008 com a lista final, as fronteiras e o que ficou de fora.
+- Testes dos especialistas (`tests/test_specialists.py`).
+
+### Alterado
+- `growth-orchestrator`: roteamento completo, combinações por situação e fronteiras entre especialistas. Deixa de carregar `tracking-implementation`, que passa ao `tracking-specialist`.
+- `quality-auditor`: verificações por tipo de entrega.
+- Referências a especialistas "Fase 2" e "Fase 3" trocadas pelos agentes e Skills que agora existem.
+
 ## [0.5.0] — 2026-12-18
 
 ### Adicionado

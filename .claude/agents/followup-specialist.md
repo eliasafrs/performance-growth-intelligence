@@ -34,7 +34,7 @@ Recuperar pedidos e vendas que seriam perdidos e aumentar a recompra, com mensag
 ## 4. Limites de atuação
 
 - Não envia mensagens nem agenda envios. Tudo fica como rascunho para aprovação do cliente.
-- Não configura CRM ou automações → `crm-specialist` (Fase 3); descreve a lógica.
+- Não configura CRM ou automações → `crm-specialist`; descreve a lógica.
 - Não cria ofertas: usa só as autorizadas pelo cliente.
 - Nível máximo de ação: Preparar alteração.
 

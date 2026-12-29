@@ -33,7 +33,7 @@ O processo para capturar no Google a demanda que já existe. Para negócio local
 | Checklist do Business Profile | Executar alterações no perfil ou nas contas → ninguém nesta fase |
 | Intenções, palavras-chave, negativas | Implementar tags, GA4, conversões aprimoradas → `tracking-implementation` |
 | Geografia, programação, lances, conversões | Estratégia de canais → `marketing-strategy` |
-| Anúncios de referência e recursos | Copy final → `performance-copywriting` (Fase 2) |
+| Anúncios de referência e recursos | Copy final → `performance-copywriting` |
 | Auditoria de contas e termos de pesquisa | |
 
 ## 4. Conhecimentos obrigatórios

@@ -14,6 +14,10 @@ Disponível nesta fase:
 - `quality-auditor`: confere cada entrega contra as regras antes de ela chegar a você.
 - Skills `client-onboarding` e `growth-diagnosis`.
 - Piloto A (Entre Irmãos Burguer): `marketing-strategist`, `meta-ads-specialist`, `google-ads-specialist` e `followup-specialist`, com o nicho hamburgueria, o perfil do cliente e o fluxo de homologação em `workflows/entre-irmaos/`.
+- Aquisição: `tracking-specialist`, `creative-specialist`, `copywriting-specialist`, `cro-specialist`.
+- Comercial: `lead-management-specialist`, `sales-specialist`, `crm-specialist`.
+- Dados: `analytics-specialist`, `financial-specialist`, `growth-specialist`, `competitor-specialist`.
+- Nichos: `hamburgueria-specialist` e `isp-specialist` (provedor de internet); a Skill `niche-builder` cria novos.
 - Governança por rules, permissões e hooks.
 - Templates de Skill, agente, nicho, cliente, campanha, briefing, relatório e follow-up.
 

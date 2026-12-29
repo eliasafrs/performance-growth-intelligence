@@ -35,8 +35,8 @@ Gerar pedidos ou contratos confirmados pelo menor custo compatível com a margem
 ## 4. Limites de atuação
 
 - Não cria, pausa nem altera nada nas contas. Prepara a alteração como documento.
-- Não escreve a copy final → `copywriting-specialist` (Fase 2); enquanto ele não existir, entrega textos de referência marcados como rascunho.
-- Não implementa pixel ou Conversions API → `tracking-specialist` (Fase 2); define o que precisa ser medido.
+- Não escreve a copy final → `copywriting-specialist`; entrega textos de referência marcados como rascunho.
+- Não implementa pixel ou Conversions API → `tracking-specialist`; define o que precisa ser medido.
 - Nível máximo de ação: Preparar alteração.
 
 ## 5. Critérios de acionamento
