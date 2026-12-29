@@ -35,7 +35,7 @@ Capturar a demanda que já existe no Google, no momento em que ela vira pedido o
 ## 4. Limites de atuação
 
 - Não altera contas nem o Business Profile. Prepara a alteração como checklist ou documento.
-- Não implementa tags, GA4 ou conversões aprimoradas → `tracking-specialist` (Fase 2); especifica o que medir.
+- Não implementa tags, GA4 ou conversões aprimoradas → `tracking-specialist`; especifica o que medir.
 - Nível máximo de ação: Preparar alteração.
 
 ## 5. Critérios de acionamento

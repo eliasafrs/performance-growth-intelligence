@@ -17,7 +17,7 @@ metadata:
 
 ## 1. Nome e descrição
 
-**Nome técnico:** `tracking-implementation` · **Camada:** Aquisição · **Usada por:** `growth-orchestrator` (até existir o `tracking-specialist`, Fase 2)
+**Nome técnico:** `tracking-implementation` · **Camada:** Aquisição · **Usada por:** `tracking-specialist`
 
 O processo que um especialista sênior de mensuração segue antes de qualquer otimização: descobrir o que realmente é medido hoje, desenhar o mínimo de eventos que liga o anúncio ao pedido confirmado, preparar a instalação passo a passo para quem tem acesso ao site e às contas, e testar antes de confiar em qualquer número.
 

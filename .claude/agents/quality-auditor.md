@@ -45,6 +45,14 @@ Garantir que nenhuma entrega saia com dado inventado, número sem origem, confus
 - [ ] A recomendação tem as nove partes.
 - [ ] Os entregáveis são executáveis, não genéricos.
 
+**Por tipo de entrega**
+- [ ] Análise: a amostra sustenta a conclusão; taxas não são média de taxas; plataforma e caixa foram conciliados.
+- [ ] Financeiro: a conta pode ser refeita; CAC diz o que inclui; LTV tem horizonte e base medida.
+- [ ] Criativo e copy: toda afirmação tem prova; condições da oferta aparecem; nenhum atributo pessoal insinuado.
+- [ ] Concorrência: todo dado tem fonte e data; preços na mesma base.
+- [ ] Provedor: cobertura confirmada e datada; resultado por contrato ativado.
+- [ ] Experimento: critério de decisão escrito antes; métrica de proteção presente.
+
 **Aprovação** (`approval-policy.md`)
 - [ ] Nenhuma ação de execução é apresentada como feita ou a fazer sem aprovação.
 - [ ] Toda alteração preparada tem antes/depois, motivo, risco, como desfazer e indicador.
