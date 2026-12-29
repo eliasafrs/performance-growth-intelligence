@@ -4,6 +4,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.7.0] — 2026-12-29
+
+### Adicionado
+- Skill `motion-video`: roteiro cena a cena, legenda, narração e vídeo curto para Reels, Stories e feed, usada pelo `creative-specialist`.
+- `scripts/gerar_video.py`: monta o MP4 e o `.srt` na própria máquina (Python, Pillow e ffmpeg), sem rede. Recusa número sem origem, campo pendente, imagem sem classificação e trilha sem licença.
+- Testes da Skill (`tests/test_motion_video.py`).
+
+### Alterado
+- `growth-orchestrator` e `creative-strategy` encaminham pedidos de vídeo pronto para `motion-video`.
+
 ## [0.6.0] — 2026-12-29
 
 ### Adicionado
